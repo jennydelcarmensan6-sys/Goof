@@ -1,0 +1,678 @@
+-- ========================================================
+-- 1. CARGAR LA LIBRERÍA RAYFIELD
+-- ========================================================
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+-- Servicios de Roblox
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- ========================================================
+-- 2. DICCIONARIO DE IDIOMAS (ESPAÑOL / INGLÉS)
+-- ========================================================
+local CurrentLanguage = "es" -- "es" o "en"
+
+local Texts = {
+	es = {
+		window_name = "Shxrk",
+		loading_title = "Cargando Shxrk...",
+		loading_subtitle = "ALL ESP + Movimiento + Utilidades",
+		tab_home = "Inicio",
+		tab_player = "Jugador",
+		tab_visuals = "Visuales",
+		tab_settings = "Ajustes",
+		sec_welcome = "Bienvenida a Shxrk",
+		btn_notify = "Mostrar Notificación",
+		notify_title = "Shxrk",
+		notify_loaded = "Menú cargado con Velocidad, Vuelo, Noclip, XRay y ESP.",
+		para_controls_title = "Controles Rápidos",
+		para_controls_body = "Vuelo: WASD para moverte, Espacio/E para subir y Ctrl/Q para bajar. ESP Desk marca todos los Desk y los Nightstand en HotelHallways/Rooms/Room103.",
+		sec_speed_jump = "Velocidad y Salto",
+		slider_speed = "Velocidad (WalkSpeed)",
+		toggle_inf_jump = "Salto Infinito",
+		sec_fly_noclip = "Vuelo y Noclip",
+		toggle_fly = "Vuelo (Fly)",
+		slider_fly_speed = "Velocidad de Vuelo",
+		toggle_noclip = "Noclip",
+		sec_vision = "Visión",
+		toggle_xray = "XRay",
+		sec_esp = "ESP Objetos",
+		toggle_gofan = "ESP Goof (Gofan)",
+		toggle_desk = "ESP Desk (Todos + Room103 Nightstand)",
+		toggle_nightstand = "ESP Nightstand",
+		toggle_drawer = "ESP Nightstand Drawer",
+		btn_clear_esp = "Desactivar Todo el ESP",
+		notify_esp_cleared = "Se limpiaron todos los resaltados.",
+		sec_config = "Opciones de Shxrk",
+		dropdown_lang = "Idioma / Language",
+		btn_save = "Guardar Configuración",
+		notify_saved = "Configuración guardada en ShxrkConfig/Configuracion.",
+		notify_lang_changed = "Idioma cambiado a Español.",
+		btn_close = "Cerrar Interfaz"
+	},
+	en = {
+		window_name = "Shxrk",
+		loading_title = "Loading Shxrk...",
+		loading_subtitle = "ALL ESP + Movement + Utilities",
+		tab_home = "Home",
+		tab_player = "Player",
+		tab_visuals = "Visuals",
+		tab_settings = "Settings",
+		sec_welcome = "Welcome to Shxrk",
+		btn_notify = "Show Notification",
+		notify_title = "Shxrk",
+		notify_loaded = "Menu loaded with Speed, Fly, Noclip, XRay, and ESP.",
+		para_controls_title = "Quick Controls",
+		para_controls_body = "Fly: WASD to move, Space/E up, Ctrl/Q down. Desk ESP highlights all Desk objects and Room103 Nightstands.",
+		sec_speed_jump = "Speed & Jump",
+		slider_speed = "Walk Speed",
+		toggle_inf_jump = "Infinite Jump",
+		sec_fly_noclip = "Fly & Noclip",
+		toggle_fly = "Fly",
+		slider_fly_speed = "Fly Speed",
+		toggle_noclip = "Noclip",
+		sec_vision = "Vision",
+		toggle_xray = "XRay",
+		sec_esp = "ESP Objects",
+		toggle_gofan = "ESP Goof (Gofan)",
+		toggle_desk = "ESP Desk (All + Room103 Nightstand)",
+		toggle_nightstand = "ESP Nightstand",
+		toggle_drawer = "ESP Nightstand Drawer",
+		btn_clear_esp = "Disable All ESP",
+		notify_esp_cleared = "Cleared all active highlights.",
+		sec_config = "Shxrk Options",
+		dropdown_lang = "Language / Idioma",
+		btn_save = "Save Configuration",
+		notify_saved = "Configuration saved to ShxrkConfig/Configuracion.",
+		notify_lang_changed = "Language switched to English.",
+		btn_close = "Close Interface"
+	}
+}
+
+local function T(key)
+	local dict = Texts[CurrentLanguage] or Texts.es
+	return dict[key] or Texts.es[key] or key
+end
+
+-- ========================================================
+-- 3. CREAR LA VENTANA PRINCIPAL (SHXRK)
+-- ========================================================
+local Window = Rayfield:CreateWindow({
+	Name = T("window_name"),
+	LoadingTitle = T("loading_title"),
+	LoadingSubtitle = T("loading_subtitle"),
+	ConfigurationSaving = {
+		Enabled = true,
+		FolderName = "ShxrkConfig",
+		FileName = "Configuracion"
+	},
+	KeySystem = false
+})
+
+-- ========================================================
+-- 4. LÓGICA DE MOVIMIENTO (VELOCIDAD, SALTO, NOCLIP, VUELO)
+-- ========================================================
+local CurrentWalkSpeed = 16
+local InfiniteJumpEnabled = false
+local JumpConnection = nil
+
+-- Noclip
+local NoclipEnabled = false
+local NoclipConnection = nil
+local SavedCollisions = {}
+
+-- Vuelo (Fly)
+local FlyEnabled = false
+local FlySpeed = 50
+local FlyConnection = nil
+local FlyBodyVelocity = nil
+local FlyBodyGyro = nil
+
+local function ApplyWalkSpeed(speed)
+	local character = LocalPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = speed
+	end
+end
+
+local function SetInfiniteJump(enabled)
+	InfiniteJumpEnabled = enabled
+
+	if JumpConnection then
+		JumpConnection:Disconnect()
+		JumpConnection = nil
+	end
+
+	if enabled then
+		JumpConnection = UserInputService.JumpRequest:Connect(function()
+			if not InfiniteJumpEnabled then return end
+			local character = LocalPlayer.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			if humanoid then
+				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+		end)
+	end
+end
+
+local function RestoreCollisions()
+	for part, canCollide in pairs(SavedCollisions) do
+		if part and part.Parent and part:IsA("BasePart") then
+			part.CanCollide = canCollide
+		end
+		SavedCollisions[part] = nil
+	end
+end
+
+local function SetNoclip(enabled)
+	NoclipEnabled = enabled
+
+	if NoclipConnection then
+		NoclipConnection:Disconnect()
+		NoclipConnection = nil
+	end
+
+	if enabled then
+		NoclipConnection = RunService.Stepped:Connect(function()
+			if not NoclipEnabled then return end
+			local character = LocalPlayer.Character
+			if not character then return end
+
+			for _, part in ipairs(character:GetDescendants()) do
+				if part:IsA("BasePart") then
+					if SavedCollisions[part] == nil then
+						SavedCollisions[part] = part.CanCollide
+					end
+					part.CanCollide = false
+				end
+			end
+		end)
+	else
+		RestoreCollisions()
+	end
+end
+
+local function CleanupFlyInstances()
+	if FlyBodyVelocity then
+		FlyBodyVelocity:Destroy()
+		FlyBodyVelocity = nil
+	end
+	if FlyBodyGyro then
+		FlyBodyGyro:Destroy()
+		FlyBodyGyro = nil
+	end
+end
+
+local function SetFly(enabled)
+	FlyEnabled = enabled
+
+	if FlyConnection then
+		FlyConnection:Disconnect()
+		FlyConnection = nil
+	end
+
+	CleanupFlyInstances()
+
+	local character = LocalPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+
+	if not enabled then
+		if humanoid then
+			humanoid.PlatformStand = false
+		end
+		return
+	end
+
+	if not rootPart or not humanoid then
+		FlyEnabled = false
+		return
+	end
+
+	humanoid.PlatformStand = true
+
+	FlyBodyVelocity = Instance.new("BodyVelocity")
+	FlyBodyVelocity.Name = "ShxrkFlyVelocity"
+	FlyBodyVelocity.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+	FlyBodyVelocity.Velocity = Vector3.zero
+	FlyBodyVelocity.Parent = rootPart
+
+	FlyBodyGyro = Instance.new("BodyGyro")
+	FlyBodyGyro.Name = "ShxrkFlyGyro"
+	FlyBodyGyro.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
+	FlyBodyGyro.P = 1e4
+	FlyBodyGyro.CFrame = rootPart.CFrame
+	FlyBodyGyro.Parent = rootPart
+
+	FlyConnection = RunService.RenderStepped:Connect(function()
+		if not FlyEnabled then return end
+		local char = LocalPlayer.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local camera = Workspace.CurrentCamera
+
+		if not hrp or not hum or not camera or not FlyBodyVelocity or not FlyBodyGyro then
+			return
+		end
+
+		hum.PlatformStand = true
+
+		local moveDir = Vector3.zero
+		if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+			moveDir += camera.CFrame.LookVector
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+			moveDir -= camera.CFrame.LookVector
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+			moveDir -= camera.CFrame.RightVector
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+			moveDir += camera.CFrame.RightVector
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
+			moveDir += Vector3.new(0, 1, 0)
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+			moveDir -= Vector3.new(0, 1, 0)
+		end
+
+		if moveDir.Magnitude > 0 then
+			moveDir = moveDir.Unit
+		end
+
+		FlyBodyVelocity.Velocity = moveDir * FlySpeed
+		FlyBodyGyro.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + camera.CFrame.LookVector)
+	end)
+end
+
+LocalPlayer.CharacterAdded:Connect(function(character)
+	CleanupFlyInstances()
+	table.clear(SavedCollisions)
+	character:WaitForChild("Humanoid", 5)
+	task.wait(0.1)
+	ApplyWalkSpeed(CurrentWalkSpeed)
+	if FlyEnabled then
+		SetFly(true)
+	end
+end)
+
+-- ========================================================
+-- 5. LÓGICA XRAY (TRANSPARENCIA DE MAPA)
+-- ========================================================
+local XRayEnabled = false
+local SavedTransparency = {}
+local XRayDescendantConn = nil
+
+local function IsCharacterPart(part)
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player.Character and part:IsDescendantOf(player.Character) then
+			return true
+		end
+	end
+	return false
+end
+
+local function ApplyXRayToPart(part)
+	if not part:IsA("BasePart") then return end
+	if IsCharacterPart(part) then return end
+	if part.Name:match("^AllESP_") then return end
+	if SavedTransparency[part] ~= nil then return end
+
+	SavedTransparency[part] = part.LocalTransparencyModifier
+	part.LocalTransparencyModifier = 0.72
+end
+
+local function SetXRay(enabled)
+	XRayEnabled = enabled
+
+	if XRayDescendantConn then
+		XRayDescendantConn:Disconnect()
+		XRayDescendantConn = nil
+	end
+
+	if enabled then
+		for _, obj in ipairs(Workspace:GetDescendants()) do
+			if obj:IsA("BasePart") then
+				ApplyXRayToPart(obj)
+			end
+		end
+
+		XRayDescendantConn = Workspace.DescendantAdded:Connect(function(obj)
+			if not XRayEnabled then return end
+			task.wait(0.1)
+			if obj:IsA("BasePart") then
+				ApplyXRayToPart(obj)
+			end
+		end)
+	else
+		for part, originalMod in pairs(SavedTransparency) do
+			if part and part.Parent and part:IsA("BasePart") then
+				part.LocalTransparencyModifier = originalMod
+			end
+			SavedTransparency[part] = nil
+		end
+	end
+end
+
+-- ========================================================
+-- 6. LÓGICA ALL ESP (GOOF / GOFAN, DESK + ROOM103 NIGHTSTAND, ETC.)
+-- ========================================================
+local ESPConfig = {
+	Gofan = false,
+	Desk = false,
+	Nightstand = false,
+	Nightstand_Drawer = false
+}
+
+local HighlightsByName = {
+	Gofan = {},
+	Desk = {},
+	Nightstand = {},
+	Nightstand_Drawer = {}
+}
+
+local ESPColors = {
+	Gofan = { Fill = Color3.fromRGB(255, 0, 0), Outline = Color3.fromRGB(255, 255, 255) },
+	Desk = { Fill = Color3.fromRGB(0, 170, 255), Outline = Color3.fromRGB(255, 255, 255) },
+	Nightstand = { Fill = Color3.fromRGB(255, 170, 0), Outline = Color3.fromRGB(255, 255, 255) },
+	Nightstand_Drawer = { Fill = Color3.fromRGB(85, 255, 127), Outline = Color3.fromRGB(255, 255, 255) }
+}
+
+local function GetRoom103Nightstand()
+	local hotelHallways = Workspace:FindFirstChild("HotelHallways")
+	local rooms = hotelHallways and hotelHallways:FindFirstChild("Rooms")
+	local room103 = rooms and rooms:FindFirstChild("Room103")
+	return room103 and room103:FindFirstChild("Nightstand")
+end
+
+local function IsRoom103Nightstand(obj)
+	local target = GetRoom103Nightstand()
+	if not target then return false end
+	return obj == target or obj:IsDescendantOf(target)
+end
+
+local function CreateHighlightForTarget(target, categoryName)
+	local bucket = HighlightsByName[categoryName]
+	if not bucket or bucket[target] then return end
+
+	if target:IsA("Model") or target:IsA("BasePart") then
+		local palette = ESPColors[categoryName]
+		local h = Instance.new("Highlight")
+		h.Name = "AllESP_" .. categoryName
+		h.Adornee = target
+		h.FillColor = palette.Fill
+		h.OutlineColor = palette.Outline
+		h.FillTransparency = 0.35
+		h.OutlineTransparency = 0
+		h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+		h.Parent = target
+
+		bucket[target] = h
+	elseif target:IsA("Folder") then
+		for _, desc in ipairs(target:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				CreateHighlightForTarget(desc, categoryName)
+			end
+		end
+	end
+end
+
+local function ClearESPForName(categoryName)
+	local bucket = HighlightsByName[categoryName]
+	if not bucket then return end
+
+	for target, h in pairs(bucket) do
+		if h and h.Parent then
+			h:Destroy()
+		end
+		bucket[target] = nil
+	end
+end
+
+local function RefreshESPForName(categoryName)
+	ClearESPForName(categoryName)
+	if not ESPConfig[categoryName] then return end
+
+	-- Si se activa Desk, también se marca workspace.HotelHallways.Rooms.Room103.Nightstand
+	if categoryName == "Desk" then
+		local room103Nightstand = GetRoom103Nightstand()
+		if room103Nightstand then
+			CreateHighlightForTarget(room103Nightstand, "Desk")
+		end
+	end
+
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+		if obj.Name == categoryName then
+			CreateHighlightForTarget(obj, categoryName)
+		end
+	end
+end
+
+local function SetESPState(categoryName, enabled)
+	ESPConfig[categoryName] = enabled
+	RefreshESPForName(categoryName)
+end
+
+Workspace.DescendantAdded:Connect(function(obj)
+	task.wait(0.2)
+	if not obj.Parent then return end
+
+	if ESPConfig.Desk and (obj.Name == "Desk" or IsRoom103Nightstand(obj)) then
+		CreateHighlightForTarget(obj, "Desk")
+	end
+
+	local categoryName = obj.Name
+	if ESPConfig[categoryName] then
+		CreateHighlightForTarget(obj, categoryName)
+	end
+end)
+
+-- ========================================================
+-- 7. CREAR PESTAÑAS (TABS) CON SOPORTE ES / EN
+-- ========================================================
+local UI = {}
+
+local function BuildUI()
+	local HomeTab = Window:CreateTab(T("tab_home"), 4483362458)
+	HomeTab:CreateSection(T("sec_welcome"))
+
+	HomeTab:CreateButton({
+		Name = T("btn_notify"),
+		Callback = function()
+			Rayfield:Notify({
+				Title = T("notify_title"),
+				Content = T("notify_loaded"),
+				Duration = 3
+			})
+		end
+	})
+
+	UI.ControlsParagraph = HomeTab:CreateParagraph({
+		Title = T("para_controls_title"),
+		Content = T("para_controls_body")
+	})
+
+	local PlayerTab = Window:CreateTab(T("tab_player"), 4483362458)
+	PlayerTab:CreateSection(T("sec_speed_jump"))
+
+	PlayerTab:CreateSlider({
+		Name = T("slider_speed"),
+		Range = {16, 150},
+		Increment = 1,
+		Suffix = " Speed",
+		CurrentValue = CurrentWalkSpeed,
+		Flag = "Shxrk_SpeedSlider",
+		Callback = function(Value)
+			CurrentWalkSpeed = Value
+			ApplyWalkSpeed(Value)
+		end
+	})
+
+	PlayerTab:CreateToggle({
+		Name = T("toggle_inf_jump"),
+		CurrentValue = InfiniteJumpEnabled,
+		Flag = "Shxrk_InfJumpToggle",
+		Callback = function(Value)
+			SetInfiniteJump(Value)
+		end
+	})
+
+	PlayerTab:CreateSection(T("sec_fly_noclip"))
+
+	PlayerTab:CreateToggle({
+		Name = T("toggle_fly"),
+		CurrentValue = FlyEnabled,
+		Flag = "Shxrk_FlyToggle",
+		Callback = function(Value)
+			SetFly(Value)
+		end
+	})
+
+	PlayerTab:CreateSlider({
+		Name = T("slider_fly_speed"),
+		Range = {15, 200},
+		Increment = 5,
+		Suffix = " Fly",
+		CurrentValue = FlySpeed,
+		Flag = "Shxrk_FlySpeedSlider",
+		Callback = function(Value)
+			FlySpeed = Value
+		end
+	})
+
+	PlayerTab:CreateToggle({
+		Name = T("toggle_noclip"),
+		CurrentValue = NoclipEnabled,
+		Flag = "Shxrk_NoclipToggle",
+		Callback = function(Value)
+			SetNoclip(Value)
+		end
+	})
+
+	local VisualTab = Window:CreateTab(T("tab_visuals"), 4483362458)
+	VisualTab:CreateSection(T("sec_vision"))
+
+	VisualTab:CreateToggle({
+		Name = T("toggle_xray"),
+		CurrentValue = XRayEnabled,
+		Flag = "Shxrk_XRayToggle",
+		Callback = function(Value)
+			SetXRay(Value)
+		end
+	})
+
+	VisualTab:CreateSection(T("sec_esp"))
+
+	VisualTab:CreateToggle({
+		Name = T("toggle_gofan"),
+		CurrentValue = ESPConfig.Gofan,
+		Flag = "Shxrk_ESP_Gofan",
+		Callback = function(Value)
+			SetESPState("Gofan", Value)
+		end
+	})
+
+	VisualTab:CreateToggle({
+		Name = T("toggle_desk"),
+		CurrentValue = ESPConfig.Desk,
+		Flag = "Shxrk_ESP_Desk",
+		Callback = function(Value)
+			SetESPState("Desk", Value)
+		end
+	})
+
+	VisualTab:CreateToggle({
+		Name = T("toggle_nightstand"),
+		CurrentValue = ESPConfig.Nightstand,
+		Flag = "Shxrk_ESP_Nightstand",
+		Callback = function(Value)
+			SetESPState("Nightstand", Value)
+		end
+	})
+
+	VisualTab:CreateToggle({
+		Name = T("toggle_drawer"),
+		CurrentValue = ESPConfig.Nightstand_Drawer,
+		Flag = "Shxrk_ESP_Nightstand_Drawer",
+		Callback = function(Value)
+			SetESPState("Nightstand_Drawer", Value)
+		end
+	})
+
+	VisualTab:CreateButton({
+		Name = T("btn_clear_esp"),
+		Callback = function()
+			for name in pairs(ESPConfig) do
+				SetESPState(name, false)
+			end
+			Rayfield:Notify({
+				Title = T("notify_title"),
+				Content = T("notify_esp_cleared"),
+				Duration = 2.5
+			})
+		end
+	})
+
+	local ConfigTab = Window:CreateTab(T("tab_settings"), 4483362458)
+	ConfigTab:CreateSection(T("sec_config"))
+
+	ConfigTab:CreateDropdown({
+		Name = T("dropdown_lang"),
+		Options = {"Español", "English"},
+		CurrentOption = {CurrentLanguage == "en" and "English" or "Español"},
+		MultipleOptions = false,
+		Flag = "Shxrk_Language",
+		Callback = function(Option)
+			local selected = type(Option) == "table" and Option[1] or Option
+			local nextLang = (selected == "English") and "en" or "es"
+			if nextLang ~= CurrentLanguage then
+				CurrentLanguage = nextLang
+				if UI.ControlsParagraph then
+					UI.ControlsParagraph:Set({
+						Title = T("para_controls_title"),
+						Content = T("para_controls_body")
+					})
+				end
+				Rayfield:Notify({
+					Title = T("notify_title"),
+					Content = T("notify_lang_changed"),
+					Duration = 3
+				})
+			end
+		end
+	})
+
+	ConfigTab:CreateButton({
+		Name = T("btn_save"),
+		Callback = function()
+			Rayfield:SaveConfiguration()
+			Rayfield:Notify({
+				Title = T("notify_title"),
+				Content = T("notify_saved"),
+				Duration = 3
+			})
+		end
+	})
+
+	ConfigTab:CreateButton({
+		Name = T("btn_close"),
+		Callback = function()
+			SetFly(false)
+			SetNoclip(false)
+			SetInfiniteJump(false)
+			SetXRay(false)
+			for name in pairs(ESPConfig) do
+				ClearESPForName(name)
+			end
+			Rayfield:Destroy()
+		end
+	})
+end
+
+BuildUI()

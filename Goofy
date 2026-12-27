@@ -3,7 +3,6 @@
 -- ========================================================
 local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
 
--- Servicios
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local Lighting = game:GetService("Lighting")
@@ -17,6 +16,7 @@ local LocalPlayer = Players.LocalPlayer
 -- 2. IDIOMAS (ES / EN)
 -- ========================================================
 local CurrentLanguage = "es"
+local UIRefs = {}
 
 local Texts = {
 	es = {
@@ -35,45 +35,45 @@ local Texts = {
 		notify_clipboard_err = "Sin soporte de portapapeles.",
 		notify_title = "🍖 Churrasco",
 		notify_loaded = "Menú cargado con Velocidad, Vuelo, Noclip, Anti-AFK, XRay, Ubicación y ESP.",
-		para_controls_title = "🎮 Controles Rápidos",
+		para_controls_title = "🎮 Controles Rápidos / Quick Controls",
 		para_controls_body = "PC: WASD, Espacio/E subir, Ctrl/Q bajar. Mobile: joystick según cámara. Desk ESP marca Desk y Room103/Nightstand.",
-		sec_speed_jump = "⚡ Velocidad y Salto",
-		slider_speed = "🏃 Velocidad (WalkSpeed)",
-		toggle_inf_jump = "🦘 Salto Infinito",
-		sec_fly_noclip = "🕊️ Vuelo y Noclip",
-		toggle_fly = "🕊️ Vuelo (Fly)",
-		slider_fly_speed = "🚀 Velocidad de Vuelo",
+		sec_speed_jump = "⚡ Velocidad y Salto / Speed & Jump",
+		slider_speed = "🏃 Velocidad (WalkSpeed) / Walk Speed",
+		toggle_inf_jump = "🦘 Salto Infinito / Infinite Jump",
+		sec_fly_noclip = "🕊️ Vuelo y Noclip / Fly & Noclip",
+		toggle_fly = "🕊️ Vuelo (Fly) / Fly",
+		slider_fly_speed = "🚀 Velocidad de Vuelo / Fly Speed",
 		toggle_noclip = "👻 Noclip",
 		toggle_antiafk = "🛡️ Anti-AFK",
-		sec_teleport = "📌 Ubicación y Teleport",
-		toggle_mobile_pos_btn = "📱 Botón Mobile (Guardar/Volver)",
-		btn_save_pos = "💾 Guardar ubicación",
-		btn_return_pos = "↩️ Volver",
-		btn_blink = "✨ Teleport al frente",
-		btn_reset_char = "💀 Reiniciar personaje",
-		mobile_save = "💾 Guardar",
-		mobile_return = "↩️ Volver",
+		sec_teleport = "📌 Ubicación y Teleport / Location",
+		toggle_mobile_pos_btn = "📱 Botón Mobile (Guardar/Volver) / Mobile Btn",
+		btn_save_pos = "💾 Guardar ubicación / Save location",
+		btn_return_pos = "↩️ Volver / Return",
+		btn_blink = "✨ Teleport al frente / Blink forward",
+		btn_reset_char = "💀 Reiniciar personaje / Reset character",
+		mobile_save = "💾 Guardar / Save",
+		mobile_return = "↩️ Volver / Return",
 		notify_pos_saved = "Ubicación guardada.",
 		notify_no_pos = "Guarda una ubicación primero.",
 		notify_returned = "Volviste a la ubicación guardada.",
-		sec_vision = "🔭 Visión",
-		toggle_fullbright_nofog = "☀️ Full brillo y No Fog",
+		sec_vision = "🔭 Visión / Vision",
+		toggle_fullbright_nofog = "☀️ Full brillo y No Fog / Fullbright & No Fog",
 		toggle_xray = "🔎 XRay",
-		toggle_player_esp = "👥 ESP Jugadores",
-		sec_esp = "🎯 ESP Objetos",
+		toggle_player_esp = "👥 ESP Jugadores / Player ESP",
+		sec_esp = "🎯 ESP Objetos / Object ESP",
 		toggle_duck_ch2 = "🦆 Donald Duck ESP / Chapter 2",
-		toggle_gofan = "👾 ESP Goof (Gofan)",
+		toggle_gofan = "👾 ESP Goof (Gofan) / Goof ESP",
 		toggle_desk = "🪑 ESP Desk (Todos + Room103 Nightstand)",
 		toggle_nightstand = "🛏️ ESP Nightstand",
 		toggle_drawer = "🗄️ ESP Nightstand Drawer",
-		btn_clear_esp = "🧹 Desactivar Todo el ESP",
-		sec_ch2_coming_soon = "⏳ Próximamente",
+		btn_clear_esp = "🧹 Desactivar Todo el ESP / Clear All ESP",
+		sec_ch2_coming_soon = "⏳ Próximamente / Coming Soon",
 		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon",
 		notify_ch2_coming_soon = "Chapter 2 items coming soon en Churrasco.",
 		notify_esp_cleared = "Resaltados limpiados.",
-		sec_config = "🛠️ Opciones",
+		sec_config = "🛠️ Opciones / Options",
 		dropdown_lang = "🌐 Idioma / Language",
-		btn_save = "💽 Guardar Configuración",
+		btn_save = "💽 Guardar Configuración / Save Config",
 		notify_saved = "Guardado en ChurrascoConfig/Configuracion.",
 		notify_lang_changed = "Idioma cambiado a Español."
 	},
@@ -86,52 +86,52 @@ local Texts = {
 		tab_visuals = "👁️ Visuals / Visuales",
 		tab_settings = "⚙️ Settings / Ajustes",
 		sec_welcome = "👋 Welcome / Bienvenida",
-		btn_notify = "🔔 Show Notification",
-		btn_stats = "📊 FPS & Ping",
-		btn_copy_pos = "📍 Copy coords",
+		btn_notify = "🔔 Show Notification / Mostrar Notificación",
+		btn_stats = "📊 FPS & Ping / FPS y Ping",
+		btn_copy_pos = "📍 Copy coords / Copiar coordenadas",
 		notify_pos_copied = "Coordinates copied.",
 		notify_clipboard_err = "No clipboard support.",
 		notify_title = "🍖 Churrasco",
 		notify_loaded = "Menu loaded with Speed, Fly, Noclip, Anti-AFK, XRay, Location & ESP.",
-		para_controls_title = "🎮 Quick Controls",
+		para_controls_title = "🎮 Quick Controls / Controles Rápidos",
 		para_controls_body = "PC: WASD, Space/E up, Ctrl/Q down. Mobile: joystick relative to camera. Desk ESP highlights Desk & Room103/Nightstand.",
-		sec_speed_jump = "⚡ Speed & Jump",
-		slider_speed = "🏃 Walk Speed",
-		toggle_inf_jump = "🦘 Infinite Jump",
-		sec_fly_noclip = "🕊️ Fly & Noclip",
-		toggle_fly = "🕊️ Fly",
-		slider_fly_speed = "🚀 Fly Speed",
+		sec_speed_jump = "⚡ Speed & Jump / Velocidad y Salto",
+		slider_speed = "🏃 Walk Speed / Velocidad",
+		toggle_inf_jump = "🦘 Infinite Jump / Salto Infinito",
+		sec_fly_noclip = "🕊️ Fly & Noclip / Vuelo y Noclip",
+		toggle_fly = "🕊️ Fly / Vuelo",
+		slider_fly_speed = "🚀 Fly Speed / Velocidad de Vuelo",
 		toggle_noclip = "👻 Noclip",
 		toggle_antiafk = "🛡️ Anti-AFK",
-		sec_teleport = "📌 Location & Teleport",
-		toggle_mobile_pos_btn = "📱 Mobile Btn (Save/Return)",
-		btn_save_pos = "💾 Save location",
-		btn_return_pos = "↩️ Return",
-		btn_blink = "✨ Blink forward",
-		btn_reset_char = "💀 Reset character",
-		mobile_save = "💾 Save",
-		mobile_return = "↩️ Return",
+		sec_teleport = "📌 Location & Teleport / Ubicación",
+		toggle_mobile_pos_btn = "📱 Mobile Btn (Save/Return) / Botón Mobile",
+		btn_save_pos = "💾 Save location / Guardar ubicación",
+		btn_return_pos = "↩️ Return / Volver",
+		btn_blink = "✨ Blink forward / Teleport al frente",
+		btn_reset_char = "💀 Reset character / Reiniciar personaje",
+		mobile_save = "💾 Save / Guardar",
+		mobile_return = "↩️ Return / Volver",
 		notify_pos_saved = "Location saved.",
 		notify_no_pos = "Save a location first.",
 		notify_returned = "Returned to saved location.",
-		sec_vision = "🔭 Vision",
-		toggle_fullbright_nofog = "☀️ Fullbright & No Fog",
+		sec_vision = "🔭 Vision / Visión",
+		toggle_fullbright_nofog = "☀️ Fullbright & No Fog / Full brillo",
 		toggle_xray = "🔎 XRay",
-		toggle_player_esp = "👥 Player ESP",
-		sec_esp = "🎯 Object ESP",
+		toggle_player_esp = "👥 Player ESP / ESP Jugadores",
+		sec_esp = "🎯 Object ESP / ESP Objetos",
 		toggle_duck_ch2 = "🦆 Donald Duck ESP / Chapter 2",
-		toggle_gofan = "👾 ESP Goof (Gofan)",
-		toggle_desk = "🪑 ESP Desk (All + Room103 Nightstand)",
-		toggle_nightstand = "🛏️ ESP Nightstand",
-		toggle_drawer = "🗄️ ESP Nightstand Drawer",
-		btn_clear_esp = "🧹 Clear All ESP",
-		sec_ch2_coming_soon = "⏳ Coming Soon",
+		toggle_gofan = "👾 Goof ESP (Gofan)",
+		toggle_desk = "🪑 Desk ESP (All + Room103 Nightstand)",
+		toggle_nightstand = "🛏️ Nightstand ESP",
+		toggle_drawer = "🗄️ Nightstand Drawer ESP",
+		btn_clear_esp = "🧹 Clear All ESP / Desactivar Todo",
+		sec_ch2_coming_soon = "⏳ Coming Soon / Próximamente",
 		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon",
 		notify_ch2_coming_soon = "Chapter 2 items coming soon in Churrasco.",
 		notify_esp_cleared = "Highlights cleared.",
-		sec_config = "🛠️ Options",
+		sec_config = "🛠️ Options / Opciones",
 		dropdown_lang = "🌐 Language / Idioma",
-		btn_save = "💽 Save Config",
+		btn_save = "💽 Save Config / Guardar Configuración",
 		notify_saved = "Saved to ChurrascoConfig/Configuracion.",
 		notify_lang_changed = "Language switched to English."
 	}
@@ -140,6 +140,26 @@ local Texts = {
 local function T(key)
 	local dict = Texts[CurrentLanguage] or Texts.es
 	return dict[key] or Texts.es[key] or key
+end
+
+local MobileSaveBtn, MobileReturnBtn
+
+local function UpdateMobilePosLabels()
+	if MobileSaveBtn then MobileSaveBtn.Text = T("mobile_save") end
+	if MobileReturnBtn then MobileReturnBtn.Text = T("mobile_return") end
+end
+
+local function RefreshUILabels()
+	for _, item in ipairs(UIRefs) do
+		pcall(function()
+			if item.kind == "paragraph" and item.element.Set then
+				item.element:Set({ Title = T(item.titleKey), Content = T(item.key) })
+			elseif item.element.Set then
+				item.element:Set(T(item.key))
+			end
+		end)
+	end
+	UpdateMobilePosLabels()
 end
 
 -- ========================================================
@@ -161,7 +181,6 @@ local WindowConfig = {
 local okWindow, Window = pcall(function()
 	return Rayfield:CreateWindow(WindowConfig)
 end)
-
 if not okWindow or not Window then
 	WindowConfig.Theme = nil
 	Window = Rayfield:CreateWindow(WindowConfig)
@@ -170,17 +189,13 @@ end
 -- ========================================================
 -- 4. FPS, PING, MOVIMIENTO Y UBICACIÓN
 -- ========================================================
-local FrameCount = 0
-local AccumTime = 0
-local CurrentFPS = 60
-
+local FrameCount, AccumTime, CurrentFPS = 0, 0, 60
 RunService.RenderStepped:Connect(function(dt)
 	FrameCount += 1
 	AccumTime += dt
 	if AccumTime >= 0.5 then
 		CurrentFPS = math.floor((FrameCount / AccumTime) + 0.5)
-		FrameCount = 0
-		AccumTime = 0
+		FrameCount, AccumTime = 0, 0
 	end
 end)
 
@@ -192,34 +207,17 @@ local function GetPingMs()
 end
 
 local CurrentWalkSpeed = 16
-local InfiniteJumpEnabled = false
-local JumpConnection = nil
-
-local NoclipEnabled = false
-local NoclipConnection = nil
-local SavedCollisions = {}
-
-local AntiAFKEnabled = false
-local AntiAFKConnection = nil
-
-local FlyEnabled = false
-local FlySpeed = 50
-local FlyConnection = nil
-local FlyBodyVelocity = nil
-local FlyBodyGyro = nil
-
+local InfiniteJumpEnabled, JumpConnection = false, nil
+local NoclipEnabled, NoclipConnection, SavedCollisions = false, nil, {}
+local AntiAFKEnabled, AntiAFKConnection = false, nil
+local FlyEnabled, FlySpeed, FlyConnection = false, 50, nil
+local FlyBodyVelocity, FlyBodyGyro = nil, nil
 local SavedLocationCFrame = nil
-local MobilePosGuiEnabled = false
-local MobilePosGui = nil
-local MobileSaveBtn = nil
-local MobileReturnBtn = nil
-local DragInputConn = nil
+local MobilePosGuiEnabled, MobilePosGui, DragInputConn = false, nil, nil
 
 local function ApplyWalkSpeed(speed)
 	local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
-	if hum then
-		hum.WalkSpeed = speed
-	end
+	if hum then hum.WalkSpeed = speed end
 end
 
 local function SetInfiniteJump(enabled)
@@ -229,9 +227,7 @@ local function SetInfiniteJump(enabled)
 		JumpConnection = UserInputService.JumpRequest:Connect(function()
 			if not InfiniteJumpEnabled then return end
 			local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
-			if hum then
-				hum:ChangeState(Enum.HumanoidStateType.Jumping)
-			end
+			if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
 		end)
 	end
 end
@@ -253,9 +249,7 @@ end
 
 local function RestoreCollisions()
 	for part, canCollide in pairs(SavedCollisions) do
-		if part and part.Parent and part:IsA("BasePart") then
-			part.CanCollide = canCollide
-		end
+		if part and part.Parent and part:IsA("BasePart") then part.CanCollide = canCollide end
 		SavedCollisions[part] = nil
 	end
 end
@@ -268,9 +262,7 @@ local function SetNoclip(enabled)
 			if not NoclipEnabled or not LocalPlayer.Character then return end
 			for _, part in ipairs(LocalPlayer.Character:GetDescendants()) do
 				if part:IsA("BasePart") then
-					if SavedCollisions[part] == nil then
-						SavedCollisions[part] = part.CanCollide
-					end
+					if SavedCollisions[part] == nil then SavedCollisions[part] = part.CanCollide end
 					part.CanCollide = false
 				end
 			end
@@ -296,23 +288,14 @@ local function SetFly(enabled)
 	FlyEnabled = enabled
 	if FlyConnection then FlyConnection:Disconnect() FlyConnection = nil end
 	CleanupFlyInstances()
-
 	local char = LocalPlayer.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local root = char and char:FindFirstChild("HumanoidRootPart")
-
 	if not enabled then
-		if hum then
-			hum.PlatformStand = false
-			hum:ChangeState(Enum.HumanoidStateType.GettingUp)
-		end
+		if hum then hum.PlatformStand = false hum:ChangeState(Enum.HumanoidStateType.GettingUp) end
 		return
 	end
-	if not hum or not root then
-		FlyEnabled = false
-		return
-	end
-
+	if not hum or not root then FlyEnabled = false return end
 	hum.PlatformStand = true
 
 	FlyBodyVelocity = Instance.new("BodyVelocity")
@@ -335,15 +318,10 @@ local function SetFly(enabled)
 		local h = c and c:FindFirstChildOfClass("Humanoid")
 		local cam = Workspace.CurrentCamera
 		if not hrp or not h or not cam or not FlyBodyVelocity or not FlyBodyGyro then return end
-
-		if FlyBodyVelocity.Parent ~= hrp then FlyBodyVelocity.Parent = hrp end
-		if FlyBodyGyro.Parent ~= hrp then FlyBodyGyro.Parent = hrp end
 		h.PlatformStand = true
 
 		local moveDir = Vector3.zero
-		local camLook = cam.CFrame.LookVector
-		local camRight = cam.CFrame.RightVector
-
+		local camLook, camRight = cam.CFrame.LookVector, cam.CFrame.RightVector
 		if not UserInputService.GamepadEnabled then
 			if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir += camLook end
 			if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir -= camLook end
@@ -352,7 +330,6 @@ local function SetFly(enabled)
 			if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then moveDir += Vector3.yAxis end
 			if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then moveDir -= Vector3.yAxis end
 		end
-
 		local joyDir = h.MoveDirection
 		if joyDir.Magnitude > 0.05 then
 			local flatLook = Vector3.new(camLook.X, 0, camLook.Z)
@@ -364,7 +341,6 @@ local function SetFly(enabled)
 			local vert = (UserInputService.TouchEnabled and math.abs(camLook.Y) > 0.25) and (fwd * camLook.Y * 1.35) or 0
 			moveDir += (flatLook * fwd) + (flatRight * rgt) + Vector3.new(0, vert, 0)
 		end
-
 		if moveDir.Magnitude > 0 then moveDir = moveDir.Unit end
 		FlyBodyVelocity.Velocity = moveDir * FlySpeed
 		FlyBodyGyro.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + camLook)
@@ -402,42 +378,27 @@ local function ReturnToSavedLocation()
 	return TeleportToCFrame(SavedLocationCFrame)
 end
 
-local function UpdateMobilePosLabels()
-	if MobileSaveBtn then MobileSaveBtn.Text = T("mobile_save") end
-	if MobileReturnBtn then MobileReturnBtn.Text = T("mobile_return") end
-end
-
 local function DestroyMobilePosGui()
 	if DragInputConn then DragInputConn:Disconnect() DragInputConn = nil end
 	if MobilePosGui then MobilePosGui:Destroy() MobilePosGui = nil end
-	MobileSaveBtn = nil
-	MobileReturnBtn = nil
+	MobileSaveBtn, MobileReturnBtn = nil, nil
 end
 
 local function MakeFrameDraggable(frame)
-	local dragging = false
-	local dragInput, dragStart, startPos
-
+	local dragging, dragInput, dragStart, startPos = false, nil, nil, nil
 	frame.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			dragging = true
-			dragInput = input
-			dragStart = input.Position
-			startPos = frame.Position
+			dragging, dragInput, dragStart, startPos = true, input, input.Position, frame.Position
 			input.Changed:Connect(function()
-				if input.UserInputState == Enum.UserInputState.End then
-					dragging = false
-				end
+				if input.UserInputState == Enum.UserInputState.End then dragging = false end
 			end)
 		end
 	end)
-
 	frame.InputChanged:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
 			dragInput = input
 		end
 	end)
-
 	DragInputConn = UserInputService.InputChanged:Connect(function(input)
 		if dragging and input == dragInput and dragStart and startPos then
 			local delta = input.Position - dragStart
@@ -448,40 +409,24 @@ end
 
 local function SetMobilePosGuiEnabled(enabled)
 	MobilePosGuiEnabled = enabled
-	if not enabled then
-		DestroyMobilePosGui()
-		return
-	end
-	if MobilePosGui then
-		MobilePosGui.Enabled = true
-		UpdateMobilePosLabels()
-		return
-	end
+	if not enabled then DestroyMobilePosGui() return end
+	if MobilePosGui then MobilePosGui.Enabled = true UpdateMobilePosLabels() return end
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ChurrascoMobilePosGui"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
-	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-
-	local okParent = pcall(function() gui.Parent = game:GetService("CoreGui") end)
-	if not okParent or not gui.Parent then
-		gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
-	end
+	pcall(function() gui.Parent = game:GetService("CoreGui") end)
+	if not gui.Parent then gui.Parent = LocalPlayer:WaitForChild("PlayerGui") end
 
 	local holder = Instance.new("Frame")
-	holder.Size = UDim2.fromOffset(220, 48)
-	holder.Position = UDim2.new(0.5, -110, 0.82, 0)
+	holder.Size = UDim2.fromOffset(240, 48)
+	holder.Position = UDim2.new(0.5, -120, 0.82, 0)
 	holder.BackgroundColor3 = Color3.fromRGB(15, 36, 58)
 	holder.BackgroundTransparency = 0.12
-	holder.BorderSizePixel = 0
 	holder.Active = true
 	holder.Parent = gui
 	Instance.new("UICorner", holder).CornerRadius = UDim.new(0, 12)
-
-	local stroke = Instance.new("UIStroke", holder)
-	stroke.Color = Color3.fromRGB(56, 189, 248)
-	stroke.Thickness = 1.5
 
 	local saveBtn = Instance.new("TextButton")
 	saveBtn.Size = UDim2.new(0.5, -6, 1, -8)
@@ -489,7 +434,7 @@ local function SetMobilePosGuiEnabled(enabled)
 	saveBtn.BackgroundColor3 = Color3.fromRGB(3, 105, 161)
 	saveBtn.TextColor3 = Color3.new(1, 1, 1)
 	saveBtn.Font = Enum.Font.GothamBold
-	saveBtn.TextSize = 12
+	saveBtn.TextSize = 11
 	saveBtn.Parent = holder
 	Instance.new("UICorner", saveBtn).CornerRadius = UDim.new(0, 9)
 
@@ -499,12 +444,11 @@ local function SetMobilePosGuiEnabled(enabled)
 	returnBtn.BackgroundColor3 = Color3.fromRGB(2, 132, 199)
 	returnBtn.TextColor3 = Color3.new(1, 1, 1)
 	returnBtn.Font = Enum.Font.GothamBold
-	returnBtn.TextSize = 12
+	returnBtn.TextSize = 11
 	returnBtn.Parent = holder
 	Instance.new("UICorner", returnBtn).CornerRadius = UDim.new(0, 9)
 
 	MakeFrameDraggable(holder)
-
 	saveBtn.MouseButton1Click:Connect(function()
 		if SaveCurrentLocation() then
 			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_pos_saved"), Duration = 2 })
@@ -518,9 +462,7 @@ local function SetMobilePosGuiEnabled(enabled)
 		end
 	end)
 
-	MobilePosGui = gui
-	MobileSaveBtn = saveBtn
-	MobileReturnBtn = returnBtn
+	MobilePosGui, MobileSaveBtn, MobileReturnBtn = gui, saveBtn, returnBtn
 	UpdateMobilePosLabels()
 end
 
@@ -537,10 +479,9 @@ end)
 -- ========================================================
 -- 5. VISUALES Y ESP
 -- ========================================================
-local FullbrightNoFogEnabled = false
-local SavedLighting = nil
-local SavedAtmospheres = {}
-local LightingConn = nil
+local FullbrightNoFogEnabled, SavedLighting, SavedAtmospheres, LightingConn = false, nil, {}, nil
+local XRayEnabled, SavedTransparency = false, {}
+local ESPHighlights = {}
 
 local function ApplyFullbrightNoFog()
 	Lighting.Brightness = 2.5
@@ -563,301 +504,5 @@ local function SetFullbrightNoFog(enabled)
 	if enabled then
 		if not SavedLighting then
 			SavedLighting = {
-				Brightness = Lighting.Brightness,
-				GlobalShadows = Lighting.GlobalShadows,
-				Ambient = Lighting.Ambient,
-				OutdoorAmbient = Lighting.OutdoorAmbient,
-				FogStart = Lighting.FogStart,
-				FogEnd = Lighting.FogEnd,
-				FogColor = Lighting.FogColor
-			}
-		end
-		ApplyFullbrightNoFog()
-		LightingConn = RunService.RenderStepped:Connect(function()
-			if FullbrightNoFogEnabled then ApplyFullbrightNoFog() end
-		end)
-	elseif SavedLighting then
-		for k, v in pairs(SavedLighting) do Lighting[k] = v end
-		for atm, density in pairs(SavedAtmospheres) do
-			if atm and atm.Parent then atm.Density = density end
-		end
-		SavedLighting = nil
-		table.clear(SavedAtmospheres)
-	end
-end
-
-local XRayEnabled = false
-local SavedTransparency = {}
-local XRayConn = nil
-
-local function IsCharacterPart(part)
-	for _, p in ipairs(Players:GetPlayers()) do
-		if p.Character and part:IsDescendantOf(p.Character) then return true end
-	end
-	return false
-end
-
-local function ApplyXRayToPart(part)
-	if not part:IsA("BasePart") or IsCharacterPart(part) or part.Name:match("^AllESP_") then return end
-	if SavedTransparency[part] ~= nil then return end
-	SavedTransparency[part] = part.LocalTransparencyModifier
-	part.LocalTransparencyModifier = 0.72
-end
-
-local function SetXRay(enabled)
-	XRayEnabled = enabled
-	if XRayConn then XRayConn:Disconnect() XRayConn = nil end
-	if enabled then
-		for _, obj in ipairs(Workspace:GetDescendants()) do ApplyXRayToPart(obj) end
-		XRayConn = Workspace.DescendantAdded:Connect(function(obj)
-			if XRayEnabled then task.wait(0.1) ApplyXRayToPart(obj) end
-		end)
-	else
-		for part, mod in pairs(SavedTransparency) do
-			if part and part.Parent and part:IsA("BasePart") then part.LocalTransparencyModifier = mod end
-			SavedTransparency[part] = nil
-		end
-	end
-end
-
-local PlayerESPEnabled = false
-local PlayerHighlights = {}
-local PlayerESPConns = {}
-
-local function ClearPlayerESP()
-	for p, h in pairs(PlayerHighlights) do if h then h:Destroy() end PlayerHighlights[p] = nil end
-	for _, c in ipairs(PlayerESPConns) do c:Disconnect() end
-	table.clear(PlayerESPConns)
-end
-
-local function AttachPlayerHighlight(player)
-	if player == LocalPlayer or not player.Character then return end
-	if PlayerHighlights[player] then PlayerHighlights[player]:Destroy() end
-	local h = Instance.new("Highlight")
-	h.Name = "ChurrascoPlayerESP"
-	h.FillColor = Color3.fromRGB(56, 189, 248)
-	h.OutlineColor = Color3.new(1, 1, 1)
-	h.FillTransparency = 0.45
-	h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-	h.Adornee = player.Character
-	h.Parent = game:GetService("CoreGui")
-	PlayerHighlights[player] = h
-end
-
-local function SetPlayerESP(enabled)
-	PlayerESPEnabled = enabled
-	ClearPlayerESP()
-	if not enabled then return end
-	for _, p in ipairs(Players:GetPlayers()) do
-		AttachPlayerHighlight(p)
-		table.insert(PlayerESPConns, p.CharacterAdded:Connect(function()
-			task.wait(0.2)
-			if PlayerESPEnabled then AttachPlayerHighlight(p) end
-		end))
-	end
-	table.insert(PlayerESPConns, Players.PlayerAdded:Connect(function(p)
-		table.insert(PlayerESPConns, p.CharacterAdded:Connect(function()
-			task.wait(0.2)
-			if PlayerESPEnabled then AttachPlayerHighlight(p) end
-		end))
-	end))
-end
-
-local DuckChapter2Enabled = false
-local DuckHighlight = nil
-local DuckToken = 0
-
-local function ClearDuckESP()
-	DuckToken += 1
-	if DuckHighlight then DuckHighlight:Destroy() DuckHighlight = nil end
-	local coreGui = game:FindFirstChild("CoreGui")
-	local old = coreGui and coreGui:FindFirstChild("ChurrascoESP")
-	if old then old:Destroy() end
-end
-
-local function SetDuckChapter2ESP(enabled)
-	DuckChapter2Enabled = enabled
-	ClearDuckESP()
-	if not enabled then return end
-	local token = DuckToken
-	task.spawn(function()
-		local folder = Workspace:FindFirstChild("Monster") or Workspace:WaitForChild("Monster", 10)
-		if not folder or not DuckChapter2Enabled or token ~= DuckToken then return end
-		local target = folder:FindFirstChild("Gofan") or folder:WaitForChild("Gofan", 10)
-		if not target or not DuckChapter2Enabled or token ~= DuckToken then return end
-		local esp = Instance.new("Highlight")
-		esp.Name = "ChurrascoESP"
-		esp.FillColor = Color3.fromRGB(255, 0, 0)
-		esp.OutlineColor = Color3.new(1, 1, 1)
-		esp.FillTransparency = 0.5
-		esp.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-		esp.Adornee = target
-		esp.Parent = game:GetService("CoreGui")
-		DuckHighlight = esp
-	end)
-end
-
-local ESPConfig = { Gofan = false, Desk = false, Nightstand = false, Nightstand_Drawer = false }
-local HighlightsByName = { Gofan = {}, Desk = {}, Nightstand = {}, Nightstand_Drawer = {} }
-local ESPColors = {
-	Gofan = { Fill = Color3.fromRGB(255, 0, 0), Outline = Color3.new(1, 1, 1) },
-	Desk = { Fill = Color3.fromRGB(0, 170, 255), Outline = Color3.new(1, 1, 1) },
-	Nightstand = { Fill = Color3.fromRGB(255, 170, 0), Outline = Color3.new(1, 1, 1) },
-	Nightstand_Drawer = { Fill = Color3.fromRGB(85, 255, 127), Outline = Color3.new(1, 1, 1) }
-}
-
-local function GetRoom103Nightstand()
-	local h = Workspace:FindFirstChild("HotelHallways")
-	local r = h and h:FindFirstChild("Rooms")
-	local r103 = r and r:FindFirstChild("Room103")
-	return r103 and r103:FindFirstChild("Nightstand")
-end
-
-local function CreateHighlightForTarget(target, cat)
-	local bucket = HighlightsByName[cat]
-	if not bucket or bucket[target] then return end
-	if target:IsA("Model") or target:IsA("BasePart") then
-		local h = Instance.new("Highlight")
-		h.Name = "AllESP_" .. cat
-		h.Adornee = target
-		h.FillColor = ESPColors[cat].Fill
-		h.OutlineColor = ESPColors[cat].Outline
-		h.FillTransparency = 0.35
-		h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-		h.Parent = target
-		bucket[target] = h
-	end
-end
-
-local function ClearESPForName(cat)
-	for t, h in pairs(HighlightsByName[cat]) do
-		if h then h:Destroy() end
-		HighlightsByName[cat][t] = nil
-	end
-end
-
-local function RefreshESPForName(cat)
-	ClearESPForName(cat)
-	if not ESPConfig[cat] then return end
-	if cat == "Desk" then
-		local r103 = GetRoom103Nightstand()
-		if r103 then CreateHighlightForTarget(r103, "Desk") end
-	end
-	for _, obj in ipairs(Workspace:GetDescendants()) do
-		if obj.Name == cat then CreateHighlightForTarget(obj, cat) end
-	end
-end
-
-local function SetESPState(cat, enabled)
-	ESPConfig[cat] = enabled
-	RefreshESPForName(cat)
-end
-
-Workspace.DescendantAdded:Connect(function(obj)
-	task.wait(0.2)
-	if not obj.Parent then return end
-	if ESPConfig.Desk and obj.Name == "Desk" then CreateHighlightForTarget(obj, "Desk") end
-	if ESPConfig[obj.Name] then CreateHighlightForTarget(obj, obj.Name) end
-end)
-
--- ========================================================
--- 6. INTERFAZ RAYFIELD
--- ========================================================
-local UI = {}
-
-local function BuildUI()
-	local HomeTab = Window:CreateTab(T("tab_home"), 4483362458)
-	HomeTab:CreateSection(T("sec_welcome"))
-	HomeTab:CreateButton({ Name = T("btn_notify"), Callback = function()
-		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_loaded"), Duration = 3 })
-	end })
-	HomeTab:CreateButton({ Name = T("btn_stats"), Callback = function()
-		Rayfield:Notify({ Title = T("notify_title"), Content = string.format("FPS: %d | Ping: %d ms", CurrentFPS, GetPingMs()), Duration = 3 })
-	end })
-	HomeTab:CreateButton({ Name = T("btn_copy_pos"), Callback = function()
-		local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
-		if not root then return end
-		local s = string.format("%.1f, %.1f, %.1f", root.Position.X, root.Position.Y, root.Position.Z)
-		local ok = type(setclipboard) == "function" and pcall(setclipboard, s)
-		Rayfield:Notify({ Title = T("notify_title"), Content = ok and (T("notify_pos_copied") .. " " .. s) or T("notify_clipboard_err"), Duration = 3 })
-	end })
-	UI.ControlsParagraph = HomeTab:CreateParagraph({ Title = T("para_controls_title"), Content = T("para_controls_body") })
-
-	local PlayerTab = Window:CreateTab(T("tab_player"), 4483362458)
-	PlayerTab:CreateSection(T("sec_speed_jump"))
-	PlayerTab:CreateSlider({ Name = T("slider_speed"), Range = {16, 150}, Increment = 1, Suffix = " Speed", CurrentValue = CurrentWalkSpeed, Flag = "Churrasco_Speed", Callback = function(v) CurrentWalkSpeed = v ApplyWalkSpeed(v) end })
-	PlayerTab:CreateToggle({ Name = T("toggle_inf_jump"), CurrentValue = InfiniteJumpEnabled, Flag = "Churrasco_InfJump", Callback = SetInfiniteJump })
-
-	PlayerTab:CreateSection(T("sec_fly_noclip"))
-	PlayerTab:CreateToggle({ Name = T("toggle_fly"), CurrentValue = FlyEnabled, Flag = "Churrasco_Fly", Callback = SetFly })
-	PlayerTab:CreateSlider({ Name = T("slider_fly_speed"), Range = {15, 200}, Increment = 5, Suffix = " Fly", CurrentValue = FlySpeed, Flag = "Churrasco_FlySpeed", Callback = function(v) FlySpeed = v end })
-	PlayerTab:CreateToggle({ Name = T("toggle_noclip"), CurrentValue = NoclipEnabled, Flag = "Churrasco_Noclip", Callback = SetNoclip })
-	PlayerTab:CreateToggle({ Name = T("toggle_antiafk"), CurrentValue = AntiAFKEnabled, Flag = "Churrasco_AntiAFK", Callback = SetAntiAFK })
-
-	PlayerTab:CreateSection(T("sec_teleport"))
-	PlayerTab:CreateToggle({ Name = T("toggle_mobile_pos_btn"), CurrentValue = MobilePosGuiEnabled, Flag = "Churrasco_MobileBtn_v2", Callback = SetMobilePosGuiEnabled })
-	PlayerTab:CreateButton({ Name = T("btn_save_pos"), Callback = function()
-		if SaveCurrentLocation() then Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_pos_saved"), Duration = 2 }) end
-	end })
-	PlayerTab:CreateButton({ Name = T("btn_return_pos"), Callback = function()
-		Rayfield:Notify({ Title = T("notify_title"), Content = ReturnToSavedLocation() and T("notify_returned") or T("notify_no_pos"), Duration = 2 })
-	end })
-	PlayerTab:CreateButton({ Name = T("btn_blink"), Callback = function() BlinkForward(14) end })
-	PlayerTab:CreateButton({ Name = T("btn_reset_char"), Callback = function()
-		local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
-		if hum then hum.Health = 0 end
-	end })
-
-	local VisualTab = Window:CreateTab(T("tab_visuals"), 4483362458)
-	VisualTab:CreateSection(T("sec_vision"))
-	VisualTab:CreateToggle({ Name = T("toggle_fullbright_nofog"), CurrentValue = FullbrightNoFogEnabled, Flag = "Churrasco_Fullbright", Callback = SetFullbrightNoFog })
-	VisualTab:CreateToggle({ Name = T("toggle_xray"), CurrentValue = XRayEnabled, Flag = "Churrasco_XRay", Callback = SetXRay })
-	VisualTab:CreateToggle({ Name = T("toggle_player_esp"), CurrentValue = PlayerESPEnabled, Flag = "Churrasco_PlayerESP", Callback = SetPlayerESP })
-
-	VisualTab:CreateSection(T("sec_esp"))
-	VisualTab:CreateToggle({ Name = T("toggle_duck_ch2"), CurrentValue = DuckChapter2Enabled, Flag = "Churrasco_DuckCh2", Callback = SetDuckChapter2ESP })
-	VisualTab:CreateToggle({ Name = T("toggle_gofan"), CurrentValue = ESPConfig.Gofan, Flag = "Churrasco_Gofan", Callback = function(v) SetESPState("Gofan", v) end })
-	VisualTab:CreateToggle({ Name = T("toggle_desk"), CurrentValue = ESPConfig.Desk, Flag = "Churrasco_Desk", Callback = function(v) SetESPState("Desk", v) end })
-	VisualTab:CreateToggle({ Name = T("toggle_nightstand"), CurrentValue = ESPConfig.Nightstand, Flag = "Churrasco_Nightstand", Callback = function(v) SetESPState("Nightstand", v) end })
-	VisualTab:CreateToggle({ Name = T("toggle_drawer"), CurrentValue = ESPConfig.Nightstand_Drawer, Flag = "Churrasco_Drawer", Callback = function(v) SetESPState("Nightstand_Drawer", v) end })
-	VisualTab:CreateButton({ Name = T("btn_clear_esp"), Callback = function()
-		SetPlayerESP(false)
-		SetDuckChapter2ESP(false)
-		for name in pairs(ESPConfig) do SetESPState(name, false) end
-		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_esp_cleared"), Duration = 2 })
-	end })
-
-	VisualTab:CreateSection(T("sec_ch2_coming_soon"))
-	VisualTab:CreateButton({ Name = T("btn_ch2_coming_soon"), Callback = function()
-		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_ch2_coming_soon"), Duration = 2 })
-	end })
-
-	local ConfigTab = Window:CreateTab(T("tab_settings"), 4483362458)
-	ConfigTab:CreateSection(T("sec_config"))
-	ConfigTab:CreateDropdown({
-		Name = T("dropdown_lang"),
-		Options = { "Español", "English" },
-		CurrentOption = { CurrentLanguage == "en" and "English" or "Español" },
-		MultipleOptions = false,
-		Flag = "Churrasco_Lang",
-		Callback = function(opt)
-			local selected = type(opt) == "table" and opt[1] or opt
-			local nextLang = (selected == "English") and "en" or "es"
-			if nextLang ~= CurrentLanguage then
-				CurrentLanguage = nextLang
-				UpdateMobilePosLabels()
-				if UI.ControlsParagraph then
-					UI.ControlsParagraph:Set({ Title = T("para_controls_title"), Content = T("para_controls_body") })
-				end
-				Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_lang_changed"), Duration = 2.5 })
-			end
-		end
-	})
-	ConfigTab:CreateButton({ Name = T("btn_save"), Callback = function()
-		Rayfield:SaveConfiguration()
-		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_saved"), Duration = 2.5 })
-	end })
-end
-
-BuildUI()
-SetMobilePosGuiEnabled(MobilePosGuiEnabled)
+				Brightness = Lighting.Brightness, GlobalShadows = Lighting.GlobalShadows,
+				Ambient

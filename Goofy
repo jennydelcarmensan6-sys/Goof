@@ -6,6 +6,8 @@ local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
 -- Servicios de Roblox
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+local Stats = game:GetService("Stats")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 
@@ -18,78 +20,120 @@ local CurrentLanguage = "es" -- "es" o "en"
 
 local Texts = {
 	es = {
-		window_name = "Shxrk",
-		loading_title = "Cargando Shxrk...",
+		window_name = "🍖 Churrasco",
+		loading_title = "Cargando Churrasco...",
 		loading_subtitle = "ALL ESP + Movimiento + Utilidades",
-		tab_home = "Inicio",
-		tab_player = "Jugador",
-		tab_visuals = "Visuales",
-		tab_settings = "Ajustes",
-		sec_welcome = "Bienvenida a Shxrk",
-		btn_notify = "Mostrar Notificación",
-		notify_title = "Shxrk",
-		notify_loaded = "Menú cargado con Velocidad, Vuelo, Noclip, XRay y ESP.",
-		para_controls_title = "Controles Rápidos",
-		para_controls_body = "Vuelo: WASD para moverte, Espacio/E para subir y Ctrl/Q para bajar. ESP Desk marca todos los Desk y los Nightstand en HotelHallways/Rooms/Room103.",
-		sec_speed_jump = "Velocidad y Salto",
-		slider_speed = "Velocidad (WalkSpeed)",
-		toggle_inf_jump = "Salto Infinito",
-		sec_fly_noclip = "Vuelo y Noclip",
-		toggle_fly = "Vuelo (Fly)",
-		slider_fly_speed = "Velocidad de Vuelo",
-		toggle_noclip = "Noclip",
-		sec_vision = "Visión",
-		toggle_xray = "XRay",
-		sec_esp = "ESP Objetos",
-		toggle_gofan = "ESP Goof (Gofan)",
-		toggle_desk = "ESP Desk (Todos + Room103 Nightstand)",
-		toggle_nightstand = "ESP Nightstand",
-		toggle_drawer = "ESP Nightstand Drawer",
-		btn_clear_esp = "Desactivar Todo el ESP",
-		notify_esp_cleared = "Se limpiaron todos los resaltados.",
-		sec_config = "Opciones de Shxrk",
-		dropdown_lang = "Idioma / Language",
-		btn_save = "Guardar Configuración",
-		notify_saved = "Configuración guardada en ShxrkConfig/Configuracion.",
-		notify_lang_changed = "Idioma cambiado a Español.",
-		btn_close = "Cerrar Interfaz"
+		tab_home = "🏠 Inicio / Home",
+		tab_player = "🏃 Jugador / Player",
+		tab_visuals = "👁️ Visuales / Visuals",
+		tab_settings = "⚙️ Ajustes / Settings",
+		sec_welcome = "👋 Bienvenida / Welcome",
+		btn_notify = "🔔 Mostrar Notificación / Show Notification",
+		btn_stats = "📊 FPS y Ping / FPS & Ping",
+		btn_copy_pos = "📍 Copiar coordenadas / Copy coords",
+		notify_pos_copied = "Coordenadas copiadas / Coordinates copied.",
+		notify_clipboard_err = "Sin soporte de portapapeles / No clipboard support.",
+		notify_title = "🍖 Churrasco",
+		notify_loaded = "Menú cargado / Menu loaded: Velocidad, Vuelo, Noclip, Anti-AFK, XRay, Ubicación y ESP.",
+		para_controls_title = "🎮 Controles Rápidos / Quick Controls",
+		para_controls_body = "Vuelo PC: WASD, Espacio/E subir, Ctrl/Q bajar. Mobile: joystick según cámara. ESP Desk marca todos los Desk y Room103/Nightstand.",
+		sec_speed_jump = "⚡ Velocidad y Salto / Speed & Jump",
+		slider_speed = "🏃 Velocidad (WalkSpeed) / Walk Speed",
+		toggle_inf_jump = "🦘 Salto Infinito / Infinite Jump",
+		sec_fly_noclip = "🕊️ Vuelo y Noclip / Fly & Noclip",
+		toggle_fly = "🕊️ Vuelo (Fly) / Fly",
+		slider_fly_speed = "🚀 Velocidad de Vuelo / Fly Speed",
+		toggle_noclip = "👻 Noclip",
+		toggle_antiafk = "🛡️ Anti-AFK",
+		sec_teleport = "📌 Ubicación y Teleport / Location & Teleport",
+		toggle_mobile_pos_btn = "📱 Botón Mobile (Guardar/Volver) / Mobile Btn",
+		btn_save_pos = "💾 Guardar ubicación / Save location",
+		btn_return_pos = "↩️ Volver / Return",
+		btn_blink = "✨ Teleport al frente / Blink forward",
+		btn_reset_char = "💀 Reiniciar personaje / Reset character",
+		mobile_save = "💾 Guardar / Save",
+		mobile_return = "↩️ Volver / Return",
+		notify_pos_saved = "Ubicación guardada / Location saved.",
+		notify_no_pos = "Guarda una ubicación primero / Save first.",
+		notify_returned = "Volviste a la ubicación / Returned to saved location.",
+		sec_vision = "🔭 Visión / Vision",
+		toggle_fullbright_nofog = "☀️ Full brillo y No Fog / Fullbright & No Fog",
+		toggle_xray = "🔎 XRay",
+		toggle_player_esp = "👥 ESP Jugadores / Player ESP",
+		sec_esp = "🎯 ESP Objetos / Object ESP",
+		toggle_duck_ch2 = "🦆 Donald Duck ESP / Chapter 2",
+		toggle_gofan = "👾 ESP Goof (Gofan)",
+		toggle_desk = "🪑 ESP Desk (Todos + Room103 Nightstand)",
+		toggle_nightstand = "🛏️ ESP Nightstand",
+		toggle_drawer = "🗄️ ESP Nightstand Drawer",
+		btn_clear_esp = "🧹 Desactivar Todo el ESP / Clear All ESP",
+		sec_ch2_coming_soon = "⏳ Próximamente / Coming Soon",
+		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon (Próximamente)",
+		notify_ch2_coming_soon = "Chapter 2 items coming soon en Churrasco.",
+		notify_esp_cleared = "Resaltados limpiados / Highlights cleared.",
+		sec_config = "🛠️ Opciones / Options",
+		dropdown_lang = "🌐 Idioma / Language",
+		btn_save = "💽 Guardar Configuración / Save Config",
+		notify_saved = "Guardado en ChurrascoConfig/Configuracion.",
+		notify_lang_changed = "Idioma cambiado a Español."
 	},
 	en = {
-		window_name = "Shxrk",
-		loading_title = "Loading Shxrk...",
+		window_name = "🍖 Churrasco",
+		loading_title = "Loading Churrasco...",
 		loading_subtitle = "ALL ESP + Movement + Utilities",
-		tab_home = "Home",
-		tab_player = "Player",
-		tab_visuals = "Visuals",
-		tab_settings = "Settings",
-		sec_welcome = "Welcome to Shxrk",
-		btn_notify = "Show Notification",
-		notify_title = "Shxrk",
-		notify_loaded = "Menu loaded with Speed, Fly, Noclip, XRay, and ESP.",
-		para_controls_title = "Quick Controls",
-		para_controls_body = "Fly: WASD to move, Space/E up, Ctrl/Q down. Desk ESP highlights all Desk objects and Room103 Nightstands.",
-		sec_speed_jump = "Speed & Jump",
-		slider_speed = "Walk Speed",
-		toggle_inf_jump = "Infinite Jump",
-		sec_fly_noclip = "Fly & Noclip",
-		toggle_fly = "Fly",
-		slider_fly_speed = "Fly Speed",
-		toggle_noclip = "Noclip",
-		sec_vision = "Vision",
-		toggle_xray = "XRay",
-		sec_esp = "ESP Objects",
-		toggle_gofan = "ESP Goof (Gofan)",
-		toggle_desk = "ESP Desk (All + Room103 Nightstand)",
-		toggle_nightstand = "ESP Nightstand",
-		toggle_drawer = "ESP Nightstand Drawer",
-		btn_clear_esp = "Disable All ESP",
-		notify_esp_cleared = "Cleared all active highlights.",
-		sec_config = "Shxrk Options",
-		dropdown_lang = "Language / Idioma",
-		btn_save = "Save Configuration",
-		notify_saved = "Configuration saved to ShxrkConfig/Configuracion.",
-		notify_lang_changed = "Language switched to English.",
-		btn_close = "Close Interface"
+		tab_home = "🏠 Home / Inicio",
+		tab_player = "🏃 Player / Jugador",
+		tab_visuals = "👁️ Visuals / Visuales",
+		tab_settings = "⚙️ Settings / Ajustes",
+		sec_welcome = "👋 Welcome / Bienvenida",
+		btn_notify = "🔔 Show Notification / Mostrar Notificación",
+		btn_stats = "📊 FPS & Ping / FPS y Ping",
+		btn_copy_pos = "📍 Copy coords / Copiar coordenadas",
+		notify_pos_copied = "Coordinates copied / Coordenadas copiadas.",
+		notify_clipboard_err = "No clipboard support / Sin soporte de portapapeles.",
+		notify_title = "🍖 Churrasco",
+		notify_loaded = "Menu loaded / Menú cargado: Speed, Fly, Noclip, Anti-AFK, XRay, Location & ESP.",
+		para_controls_title = "🎮 Quick Controls / Controles Rápidos",
+		para_controls_body = "PC Fly: WASD, Space/E up, Ctrl/Q down. Mobile: joystick relative to camera. Desk ESP highlights all Desk & Room103/Nightstand.",
+		sec_speed_jump = "⚡ Speed & Jump / Velocidad y Salto",
+		slider_speed = "🏃 Walk Speed / Velocidad",
+		toggle_inf_jump = "🦘 Infinite Jump / Salto Infinito",
+		sec_fly_noclip = "🕊️ Fly & Noclip / Vuelo y Noclip",
+		toggle_fly = "🕊️ Fly / Vuelo",
+		slider_fly_speed = "🚀 Fly Speed / Velocidad de Vuelo",
+		toggle_noclip = "👻 Noclip",
+		toggle_antiafk = "🛡️ Anti-AFK",
+		sec_teleport = "📌 Location & Teleport / Ubicación",
+		toggle_mobile_pos_btn = "📱 Mobile Btn / Botón Mobile (Save/Return)",
+		btn_save_pos = "💾 Save location / Guardar ubicación",
+		btn_return_pos = "↩️ Return / Volver",
+		btn_blink = "✨ Blink forward / Teleport al frente",
+		btn_reset_char = "💀 Reset character / Reiniciar personaje",
+		mobile_save = "💾 Save / Guardar",
+		mobile_return = "↩️ Return / Volver",
+		notify_pos_saved = "Location saved / Ubicación guardada.",
+		notify_no_pos = "Save first / Guarda una ubicación primero.",
+		notify_returned = "Returned to saved location / Volviste.",
+		sec_vision = "🔭 Vision / Visión",
+		toggle_fullbright_nofog = "☀️ Fullbright & No Fog / Full brillo",
+		toggle_xray = "🔎 XRay",
+		toggle_player_esp = "👥 Player ESP / ESP Jugadores",
+		sec_esp = "🎯 Object ESP / ESP Objetos",
+		toggle_duck_ch2 = "🦆 Donald Duck ESP / Chapter 2",
+		toggle_gofan = "👾 ESP Goof (Gofan)",
+		toggle_desk = "🪑 ESP Desk (All + Room103 Nightstand)",
+		toggle_nightstand = "🛏️ ESP Nightstand",
+		toggle_drawer = "🗄️ ESP Nightstand Drawer",
+		btn_clear_esp = "🧹 Clear All ESP / Desactivar Todo",
+		sec_ch2_coming_soon = "⏳ Coming Soon / Próximamente",
+		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon",
+		notify_ch2_coming_soon = "Chapter 2 items coming soon in Churrasco.",
+		notify_esp_cleared = "Highlights cleared / Resaltados limpiados.",
+		sec_config = "🛠️ Options / Opciones",
+		dropdown_lang = "🌐 Language / Idioma",
+		btn_save = "💽 Save Config / Guardar Configuración",
+		notify_saved = "Saved to ChurrascoConfig/Configuracion.",
+		notify_lang_changed = "Language switched to English."
 	}
 }
 
@@ -99,22 +143,57 @@ local function T(key)
 end
 
 -- ========================================================
--- 3. CREAR LA VENTANA PRINCIPAL (SHXRK)
+-- 3. CREAR LA VENTANA PRINCIPAL (CHURRASCO - TEMA AZUL/OCEAN)
 -- ========================================================
-local Window = Rayfield:CreateWindow({
+local WindowConfig = {
 	Name = T("window_name"),
 	LoadingTitle = T("loading_title"),
 	LoadingSubtitle = T("loading_subtitle"),
+	Theme = "Ocean",
 	ConfigurationSaving = {
 		Enabled = true,
-		FolderName = "ShxrkConfig",
+		FolderName = "ChurrascoConfig",
 		FileName = "Configuracion"
 	},
 	KeySystem = false
-})
+}
+
+local okWindow, Window = pcall(function()
+	return Rayfield:CreateWindow(WindowConfig)
+end)
+
+if not okWindow or not Window then
+	WindowConfig.Theme = "Default"
+	okWindow, Window = pcall(function()
+		return Rayfield:CreateWindow(WindowConfig)
+	end)
+end
+if not okWindow or not Window then
+	WindowConfig.Theme = nil
+	Window = Rayfield:CreateWindow(WindowConfig)
+end
+
+-- Respaldo visual azul para bordes si el ejecutor ignora Theme
+task.spawn(function()
+	task.wait(0.4)
+	local coreGui = game:FindFirstChild("CoreGui")
+	if not coreGui then return end
+	for _, gui in ipairs(coreGui:GetChildren()) do
+		if gui:IsA("ScreenGui") and gui.Name ~= "ChurrascoMobilePosGui" then
+			for _, frame in ipairs(gui:GetDescendants()) do
+				if frame:IsA("UIStroke") and (
+					frame.Color == Color3.fromRGB(168, 85, 247) or
+					frame.Color == Color3.fromRGB(220, 38, 38)
+				) then
+					frame.Color = Color3.fromRGB(56, 189, 248)
+				end
+			end
+		end
+	end
+end)
 
 -- ========================================================
--- 4. LÓGICA DE MOVIMIENTO (VELOCIDAD, SALTO, NOCLIP, VUELO)
+-- 4. LÓGICA DE MOVIMIENTO, UTILIDADES Y UBICACIÓN
 -- ========================================================
 local CurrentWalkSpeed = 16
 local InfiniteJumpEnabled = false
@@ -125,12 +204,35 @@ local NoclipEnabled = false
 local NoclipConnection = nil
 local SavedCollisions = {}
 
--- Vuelo (Fly)
+-- Anti-AFK
+local AntiAFKEnabled = false
+local AntiAFKConnection = nil
+
+-- Vuelo (Fly - PC + Mobile)
 local FlyEnabled = false
 local FlySpeed = 50
 local FlyConnection = nil
 local FlyBodyVelocity = nil
 local FlyBodyGyro = nil
+
+-- Guardar / Volver + Botón flotante para Mobile
+local SavedLocationCFrame = nil
+local MobilePosGuiEnabled = false
+local MobilePosGui = nil
+local MobileSaveBtn = nil
+local MobileReturnBtn = nil
+
+local function GetPingMs()
+	local ok, ping = pcall(function()
+		return Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+	end)
+	return ok and math.floor(ping + 0.5) or 0
+end
+
+local function GetFPS()
+	local dt = RunService.RenderStepped:Wait()
+	return dt > 0 and math.floor((1 / dt) + 0.5) or 60
+end
 
 local function ApplyWalkSpeed(speed)
 	local character = LocalPlayer.Character
@@ -156,6 +258,24 @@ local function SetInfiniteJump(enabled)
 			if humanoid then
 				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
 			end
+		end)
+	end
+end
+
+local function SetAntiAFK(enabled)
+	AntiAFKEnabled = enabled
+	if AntiAFKConnection then
+		AntiAFKConnection:Disconnect()
+		AntiAFKConnection = nil
+	end
+	if enabled then
+		AntiAFKConnection = LocalPlayer.Idled:Connect(function()
+			if not AntiAFKEnabled then return end
+			local vu = game:GetService("VirtualUser")
+			pcall(function()
+				vu:CaptureController()
+				vu:ClickButton2(Vector2.new())
+			end)
 		end)
 	end
 end
@@ -198,6 +318,14 @@ local function SetNoclip(enabled)
 end
 
 local function CleanupFlyInstances()
+	local character = LocalPlayer.Character
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	if rootPart then
+		for _, name in ipairs({ "ChurrascoFlyVelocity", "ChurrascoFlyGyro" }) do
+			local old = rootPart:FindFirstChild(name)
+			if old then old:Destroy() end
+		end
+	end
 	if FlyBodyVelocity then
 		FlyBodyVelocity:Destroy()
 		FlyBodyVelocity = nil
@@ -225,6 +353,7 @@ local function SetFly(enabled)
 	if not enabled then
 		if humanoid then
 			humanoid.PlatformStand = false
+			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
 		end
 		return
 	end
@@ -237,13 +366,13 @@ local function SetFly(enabled)
 	humanoid.PlatformStand = true
 
 	FlyBodyVelocity = Instance.new("BodyVelocity")
-	FlyBodyVelocity.Name = "ShxrkFlyVelocity"
+	FlyBodyVelocity.Name = "ChurrascoFlyVelocity"
 	FlyBodyVelocity.MaxForce = Vector3.new(1e5, 1e5, 1e5)
 	FlyBodyVelocity.Velocity = Vector3.zero
 	FlyBodyVelocity.Parent = rootPart
 
 	FlyBodyGyro = Instance.new("BodyGyro")
-	FlyBodyGyro.Name = "ShxrkFlyGyro"
+	FlyBodyGyro.Name = "ChurrascoFlyGyro"
 	FlyBodyGyro.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
 	FlyBodyGyro.P = 1e4
 	FlyBodyGyro.CFrame = rootPart.CFrame
@@ -260,26 +389,52 @@ local function SetFly(enabled)
 			return
 		end
 
+		if FlyBodyVelocity.Parent ~= hrp then
+			FlyBodyVelocity.Parent = hrp
+		end
+		if FlyBodyGyro.Parent ~= hrp then
+			FlyBodyGyro.Parent = hrp
+		end
+
 		hum.PlatformStand = true
 
 		local moveDir = Vector3.zero
-		if UserInputService:IsKeyDown(Enum.KeyCode.W) then
-			moveDir += camera.CFrame.LookVector
+		local camLook = camera.CFrame.LookVector
+		local camRight = camera.CFrame.RightVector
+
+		if not UserInputService.GamepadEnabled then
+			if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+				moveDir += camLook
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+				moveDir -= camLook
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+				moveDir -= camRight
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+				moveDir += camRight
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
+				moveDir += Vector3.new(0, 1, 0)
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+				moveDir -= Vector3.new(0, 1, 0)
+			end
 		end
-		if UserInputService:IsKeyDown(Enum.KeyCode.S) then
-			moveDir -= camera.CFrame.LookVector
-		end
-		if UserInputService:IsKeyDown(Enum.KeyCode.A) then
-			moveDir -= camera.CFrame.RightVector
-		end
-		if UserInputService:IsKeyDown(Enum.KeyCode.D) then
-			moveDir += camera.CFrame.RightVector
-		end
-		if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
-			moveDir += Vector3.new(0, 1, 0)
-		end
-		if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
-			moveDir -= Vector3.new(0, 1, 0)
+
+		local joyDir = hum.MoveDirection
+		if joyDir.Magnitude > 0.05 then
+			local flatLook = Vector3.new(camLook.X, 0, camLook.Z)
+			local flatRight = Vector3.new(camRight.X, 0, camRight.Z)
+			if flatLook.Magnitude > 0 then flatLook = flatLook.Unit end
+			if flatRight.Magnitude > 0 then flatRight = flatRight.Unit end
+
+			local forwardAmt = joyDir:Dot(flatLook)
+			local rightAmt = joyDir:Dot(flatRight)
+			local verticalAmt = (UserInputService.TouchEnabled and math.abs(camLook.Y) > 0.25) and (forwardAmt * camLook.Y * 1.35) or 0
+
+			moveDir += (flatLook * forwardAmt) + (flatRight * rightAmt) + Vector3.new(0, verticalAmt, 0)
 		end
 
 		if moveDir.Magnitude > 0 then
@@ -287,467 +442,175 @@ local function SetFly(enabled)
 		end
 
 		FlyBodyVelocity.Velocity = moveDir * FlySpeed
-		FlyBodyGyro.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + camera.CFrame.LookVector)
+		FlyBodyGyro.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + camLook)
 	end)
 end
 
-LocalPlayer.CharacterAdded:Connect(function(character)
-	CleanupFlyInstances()
-	table.clear(SavedCollisions)
-	character:WaitForChild("Humanoid", 5)
-	task.wait(0.1)
-	ApplyWalkSpeed(CurrentWalkSpeed)
-	if FlyEnabled then
-		SetFly(true)
-	end
-end)
+local function TeleportCharacterToCFrame(targetCFrame)
+	local character = LocalPlayer.Character
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	if not rootPart then return false end
 
--- ========================================================
--- 5. LÓGICA XRAY (TRANSPARENCIA DE MAPA)
--- ========================================================
-local XRayEnabled = false
-local SavedTransparency = {}
-local XRayDescendantConn = nil
-
-local function IsCharacterPart(part)
-	for _, player in ipairs(Players:GetPlayers()) do
-		if player.Character and part:IsDescendantOf(player.Character) then
-			return true
-		end
-	end
-	return false
+	rootPart.AssemblyLinearVelocity = Vector3.zero
+	rootPart.AssemblyAngularVelocity = Vector3.zero
+	rootPart.CFrame = targetCFrame + Vector3.new(0, 3, 0)
+	return true
 end
 
-local function ApplyXRayToPart(part)
-	if not part:IsA("BasePart") then return end
-	if IsCharacterPart(part) then return end
-	if part.Name:match("^AllESP_") then return end
-	if SavedTransparency[part] ~= nil then return end
+local function BlinkForward(distance)
+	local character = LocalPlayer.Character
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	local camera = Workspace.CurrentCamera
+	if not rootPart or not camera then return false end
 
-	SavedTransparency[part] = part.LocalTransparencyModifier
-	part.LocalTransparencyModifier = 0.72
-end
-
-local function SetXRay(enabled)
-	XRayEnabled = enabled
-
-	if XRayDescendantConn then
-		XRayDescendantConn:Disconnect()
-		XRayDescendantConn = nil
-	end
-
-	if enabled then
-		for _, obj in ipairs(Workspace:GetDescendants()) do
-			if obj:IsA("BasePart") then
-				ApplyXRayToPart(obj)
-			end
-		end
-
-		XRayDescendantConn = Workspace.DescendantAdded:Connect(function(obj)
-			if not XRayEnabled then return end
-			task.wait(0.1)
-			if obj:IsA("BasePart") then
-				ApplyXRayToPart(obj)
-			end
-		end)
+	local look = Vector3.new(camera.CFrame.LookVector.X, 0, camera.CFrame.LookVector.Z)
+	if look.Magnitude < 0.05 then
+		look = rootPart.CFrame.LookVector
 	else
-		for part, originalMod in pairs(SavedTransparency) do
-			if part and part.Parent and part:IsA("BasePart") then
-				part.LocalTransparencyModifier = originalMod
-			end
-			SavedTransparency[part] = nil
-		end
+		look = look.Unit
+	end
+
+	rootPart.AssemblyLinearVelocity = Vector3.zero
+	rootPart.CFrame = CFrame.new(rootPart.Position + look * (distance or 14), rootPart.Position + look * ((distance or 14) + 1))
+	return true
+end
+
+local function SaveCurrentLocation()
+	local character = LocalPlayer.Character
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	if not rootPart then return false end
+
+	SavedLocationCFrame = rootPart.CFrame
+	return true
+end
+
+local function ReturnToSavedLocation()
+	if not SavedLocationCFrame then return false end
+	return TeleportCharacterToCFrame(SavedLocationCFrame)
+end
+
+local function UpdateMobilePosLabels()
+	if MobileSaveBtn then
+		MobileSaveBtn.Text = T("mobile_save")
+	end
+	if MobileReturnBtn then
+		MobileReturnBtn.Text = T("mobile_return")
 	end
 end
 
--- ========================================================
--- 6. LÓGICA ALL ESP (GOOF / GOFAN, DESK + ROOM103 NIGHTSTAND, ETC.)
--- ========================================================
-local ESPConfig = {
-	Gofan = false,
-	Desk = false,
-	Nightstand = false,
-	Nightstand_Drawer = false
-}
-
-local HighlightsByName = {
-	Gofan = {},
-	Desk = {},
-	Nightstand = {},
-	Nightstand_Drawer = {}
-}
-
-local ESPColors = {
-	Gofan = { Fill = Color3.fromRGB(255, 0, 0), Outline = Color3.fromRGB(255, 255, 255) },
-	Desk = { Fill = Color3.fromRGB(0, 170, 255), Outline = Color3.fromRGB(255, 255, 255) },
-	Nightstand = { Fill = Color3.fromRGB(255, 170, 0), Outline = Color3.fromRGB(255, 255, 255) },
-	Nightstand_Drawer = { Fill = Color3.fromRGB(85, 255, 127), Outline = Color3.fromRGB(255, 255, 255) }
-}
-
-local function GetRoom103Nightstand()
-	local hotelHallways = Workspace:FindFirstChild("HotelHallways")
-	local rooms = hotelHallways and hotelHallways:FindFirstChild("Rooms")
-	local room103 = rooms and rooms:FindFirstChild("Room103")
-	return room103 and room103:FindFirstChild("Nightstand")
+local function DestroyMobilePosGui()
+	if MobilePosGui then
+		MobilePosGui:Destroy()
+		MobilePosGui = nil
+	end
+	MobileSaveBtn = nil
+	MobileReturnBtn = nil
 end
 
-local function IsRoom103Nightstand(obj)
-	local target = GetRoom103Nightstand()
-	if not target then return false end
-	return obj == target or obj:IsDescendantOf(target)
-end
+local function MakeFrameDraggable(frame)
+	local dragging = false
+	local dragInput = nil
+	local dragStart = nil
+	local startPos = nil
 
-local function CreateHighlightForTarget(target, categoryName)
-	local bucket = HighlightsByName[categoryName]
-	if not bucket or bucket[target] then return end
+	frame.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragInput = input
+			dragStart = input.Position
+			startPos = frame.Position
 
-	if target:IsA("Model") or target:IsA("BasePart") then
-		local palette = ESPColors[categoryName]
-		local h = Instance.new("Highlight")
-		h.Name = "AllESP_" .. categoryName
-		h.Adornee = target
-		h.FillColor = palette.Fill
-		h.OutlineColor = palette.Outline
-		h.FillTransparency = 0.35
-		h.OutlineTransparency = 0
-		h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-		h.Parent = target
-
-		bucket[target] = h
-	elseif target:IsA("Folder") then
-		for _, desc in ipairs(target:GetDescendants()) do
-			if desc:IsA("BasePart") then
-				CreateHighlightForTarget(desc, categoryName)
-			end
-		end
-	end
-end
-
-local function ClearESPForName(categoryName)
-	local bucket = HighlightsByName[categoryName]
-	if not bucket then return end
-
-	for target, h in pairs(bucket) do
-		if h and h.Parent then
-			h:Destroy()
-		end
-		bucket[target] = nil
-	end
-end
-
-local function RefreshESPForName(categoryName)
-	ClearESPForName(categoryName)
-	if not ESPConfig[categoryName] then return end
-
-	-- Si se activa Desk, también se marca workspace.HotelHallways.Rooms.Room103.Nightstand
-	if categoryName == "Desk" then
-		local room103Nightstand = GetRoom103Nightstand()
-		if room103Nightstand then
-			CreateHighlightForTarget(room103Nightstand, "Desk")
-		end
-	end
-
-	for _, obj in ipairs(Workspace:GetDescendants()) do
-		if obj.Name == categoryName then
-			CreateHighlightForTarget(obj, categoryName)
-		end
-	end
-end
-
-local function SetESPState(categoryName, enabled)
-	ESPConfig[categoryName] = enabled
-	RefreshESPForName(categoryName)
-end
-
-Workspace.DescendantAdded:Connect(function(obj)
-	task.wait(0.2)
-	if not obj.Parent then return end
-
-	if ESPConfig.Desk and (obj.Name == "Desk" or IsRoom103Nightstand(obj)) then
-		CreateHighlightForTarget(obj, "Desk")
-	end
-
-	local categoryName = obj.Name
-	if ESPConfig[categoryName] then
-		CreateHighlightForTarget(obj, categoryName)
-	end
-end)
-
--- ========================================================
--- 7. CREAR PESTAÑAS (TABS) CON SOPORTE ES / EN
--- ========================================================
-local UI = {}
-
-local function BuildUI()
-	local HomeTab = Window:CreateTab(T("tab_home"), 4483362458)
-	HomeTab:CreateSection(T("sec_welcome"))
-
-	HomeTab:CreateButton({
-		Name = T("btn_notify"),
-		Callback = function()
-			Rayfield:Notify({
-				Title = T("notify_title"),
-				Content = T("notify_loaded"),
-				Duration = 3
-			})
-		end
-	})
-
-	UI.ControlsParagraph = HomeTab:CreateParagraph({
-		Title = T("para_controls_title"),
-		Content = T("para_controls_body")
-	})
-
-	local PlayerTab = Window:CreateTab(T("tab_player"), 4483362458)
-	PlayerTab:CreateSection(T("sec_speed_jump"))
-
-	PlayerTab:CreateSlider({
-		Name = T("slider_speed"),
-		Range = {16, 150},
-		Increment = 1,
-		Suffix = " Speed",
-		CurrentValue = CurrentWalkSpeed,
-		Flag = "Shxrk_SpeedSlider",
-		Callback = function(Value)
-			CurrentWalkSpeed = Value
-			ApplyWalkSpeed(Value)
-		end
-	})
-
-	PlayerTab:CreateToggle({
-		Name = T("toggle_inf_jump"),
-		CurrentValue = InfiniteJumpEnabled,
-		Flag = "Shxrk_InfJumpToggle",
-		Callback = function(Value)
-			SetInfiniteJump(Value)
-		end
-	})
-
-	PlayerTab:CreateSection(T("sec_fly_noclip"))
-
-	PlayerTab:CreateToggle({
-		Name = T("toggle_fly"),
-		CurrentValue = FlyEnabled,
-		Flag = "Shxrk_FlyToggle",
-		Callback = function(Value)
-			SetFly(Value)
-		end
-	})
-
-	PlayerTab:CreateSlider({
-		Name = T("slider_fly_speed"),
-		Range = {15, 200},
-		Increment = 5,
-		Suffix = " Fly",
-		CurrentValue = FlySpeed,
-		Flag = "Shxrk_FlySpeedSlider",
-		Callback = function(Value)
-			FlySpeed = Value
-		end
-	})
-
-	PlayerTab:CreateToggle({
-		Name = T("toggle_noclip"),
-		CurrentValue = NoclipEnabled,
-		Flag = "Shxrk_NoclipToggle",
-		Callback = function(Value)
-			SetNoclip(Value)
-		end
-	})
-
-	local VisualTab = Window:CreateTab(T("tab_visuals"), 4483362458)
-	VisualTab:CreateSection(T("sec_vision"))
-
-	VisualTab:CreateToggle({
-		Name = T("toggle_xray"),
-		CurrentValue = XRayEnabled,
-		Flag = "Shxrk_XRayToggle",
-		Callback = function(Value)
-			SetXRay(Value)
-		end
-	})
-
-	VisualTab:CreateSection(T("sec_esp"))
-
-	VisualTab:CreateToggle({
-		Name = T("toggle_gofan"),
-		CurrentValue = ESPConfig.Gofan,
-		Flag = "Shxrk_ESP_Gofan",
-		Callback = function(Value)
-			SetESPState("Gofan", Value)
-		end
-	})
-
-	VisualTab:CreateToggle({
-		Name = T("toggle_desk"),
-		CurrentValue = ESPConfig.Desk,
-		Flag = "Shxrk_ESP_Desk",
-		Callback = function(Value)
-			SetESPState("Desk", Value)
-		end
-	})
-
-	VisualTab:CreateToggle({
-		Name = T("toggle_nightstand"),
-		CurrentValue = ESPConfig.Nightstand,
-		Flag = "Shxrk_ESP_Nightstand",
-		Callback = function(Value)
-			SetESPState("Nightstand", Value)
-		end
-	})
-
-	VisualTab:CreateToggle({
-		Name = T("toggle_drawer"),
-		CurrentValue = ESPConfig.Nightstand_Drawer,
-		Flag = "Shxrk_ESP_Nightstand_Drawer",
-		Callback = function(Value)
-			SetESPState("Nightstand_Drawer", Value)
-		end
-	})
-
-	VisualTab:CreateButton({
-		Name = T("btn_clear_esp"),
-		Callback = function()
-			for name in pairs(ESPConfig) do
-				SetESPState(name, false)
-			end
-			Rayfield:Notify({
-				Title = T("notify_title"),
-				Content = T("notify_esp_cleared"),
-				Duration = 2.5
-			})
-		end
-	})
-
-	local ConfigTab = Window:CreateTab(T("tab_settings"), 4483362458)
-	ConfigTab:CreateSection(T("sec_config"))
-
-	ConfigTab:CreateDropdown({
-		Name = T("dropdown_lang"),
-		Options = {"Español", "English"},
-		CurrentOption = {CurrentLanguage == "en" and "English" or "Español"},
-		MultipleOptions = false,
-		Flag = "Shxrk_Language",
-		Callback = function(Option)
-			local selected = type(Option) == "table" and Option[1] or Option
-			local nextLang = (selected == "English") and "en" or "es"
-			if nextLang ~= CurrentLanguage then
-				CurrentLanguage = nextLang
-				if UI.ControlsParagraph then
-					UI.ControlsParagraph:Set({
-						Title = T("para_controls_title"),
-						Content = T("para_controls_body")
-					})
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					dragging = false
 				end
-				Rayfield:Notify({
-					Title = T("notify_title"),
-					Content = T("notify_lang_changed"),
-					Duration = 3
-				})
-			end
+			end)
 		end
-	})
+	end)
 
-	ConfigTab:CreateButton({
-		Name = T("btn_save"),
-		Callback = function()
-			Rayfield:SaveConfiguration()
-			Rayfield:Notify({
-				Title = T("notify_title"),
-				Content = T("notify_saved"),
-				Duration = 3
-			})local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
-
-local Window = Rayfield:CreateWindow({
-    Name = "Churrasco Hub",
-    LoadingTitle = "Churrasco Hub",
-    LoadingSubtitle = "Gofan ESP",
-    ConfigurationSaving = false
-})
-
-local Tab = Window:CreateTab("ESP", 4483362458)
-
-local Section = Tab:CreateSection("Monster ESP")
-
-local esp
-
-Tab:CreateToggle({
-    Name = "Gofan ESP",
-    CurrentValue = false,
-    Flag = "GofanESP",
-    Callback = function(Value)
-        if Value then
-            local target = workspace.Monster:WaitForChild("Gofan")
-
-            esp = Instance.new("Highlight")
-            esp.Name = "ChurrascoESP"
-            esp.FillColor = Color3.fromRGB(255, 0, 0)
-            esp.OutlineColor = Color3.fromRGB(255, 255, 255)
-            esp.FillTransparency = 0.5
-            esp.OutlineTransparency = 0
-            esp.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-            esp.Adornee = target
-            esp.Parent = game.CoreGui
-        elseTab:CreateToggle({
-    Name = "Float",
-    CurrentValue = false,
-    Flag = "FloatToggle",
-    Callback = function(Value)
-        local Players = game:GetService("Players")
-        local Player = Players.LocalPlayer
-
-        if Value then
-            local Character = Player.Character or Player.CharacterAdded:Wait()
-            local Root = Character:WaitForChild("HumanoidRootPart")
-
-            local Attachment = Instance.new("Attachment")
-            Attachment.Name = "ChurrascoFloat"
-            Attachment.Parent = Root
-
-            local Velocity = Instance.new("LinearVelocity")
-            Velocity.Name = "ChurrascoFloatVelocity"
-            Velocity.Attachment0 = Attachment
-            Velocity.VectorVelocity = Vector3.new(0, 0, 0)
-            Velocity.MaxForce = math.huge
-            Velocity.Parent = Root
-        else
-            local Character = Player.Character
-            if Character then
-                local Root = Character:FindFirstChild("HumanoidRootPart")
-                if Root then
-                    local Velocity = Root:FindFirstChild("ChurrascoFloatVelocity")
-                    local Attachment = Root:FindFirstChild("ChurrascoFloat")
-
-                    if Velocity then Velocity:Destroy() end
-                    if Attachment then Attachment:Destroy() end
-                end
-            end
-        end
-    end
-})
-            if esp then
-                esp:Destroy()
-                esp = nil
-            end
-        end
-    end
-})
+	frame.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			dragInput = input
 		end
-	})
+	end)
 
-	ConfigTab:CreateButton({
-		Name = T("btn_close"),
-		Callback = function()
-			SetFly(false)
-			SetNoclip(false)
-			SetInfiniteJump(false)
-			SetXRay(false)
-			for name in pairs(ESPConfig) do
-				ClearESPForName(name)
-			end
-			Rayfield:Destroy()
+	UserInputService.InputChanged:Connect(function(input)
+		if dragging and input == dragInput and dragStart and startPos then
+			local delta = input.Position - dragStart
+			frame.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
 		end
-	})
+	end)
 end
 
-BuildUI()
+local function SetMobilePosGuiEnabled(enabled)
+	MobilePosGuiEnabled = enabled
+
+	if not enabled then
+		DestroyMobilePosGui()
+		return
+	end
+
+	if MobilePosGui then
+		MobilePosGui.Enabled = true
+		UpdateMobilePosLabels()
+		return
+	end
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "ChurrascoMobilePosGui"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+	local okParent = pcall(function()
+		gui.Parent = game:GetService("CoreGui")
+	end)
+	if not okParent or not gui.Parent then
+		gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+	end
+
+	local holder = Instance.new("Frame")
+	holder.Name = "Holder"
+	holder.Size = UDim2.fromOffset(220, 48)
+	holder.Position = UDim2.new(0.5, -110, 0.82, 0)
+	holder.BackgroundColor3 = Color3.fromRGB(15, 36, 58)
+	holder.BackgroundTransparency = 0.12
+	holder.BorderSizePixel = 0
+	holder.Active = true
+	holder.Parent = gui
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = holder
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(56, 189, 248)
+	stroke.Thickness = 1.5
+	stroke.Parent = holder
+
+	local saveBtn = Instance.new("TextButton")
+	saveBtn.Name = "SaveBtn"
+	saveBtn.Size = UDim2.new(0.5, -6, 1, -8)
+	saveBtn.Position = UDim2.fromOffset(4, 4)
+	saveBtn.BackgroundColor3 = Color3.fromRGB(3, 105, 161)
+	saveBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	saveBtn.Font = Enum.Font.GothamBold
+	saveBtn.TextSize = 12
+	saveBtn.AutoButtonColor = true
+	saveBtn.Parent = holder
+
+	local saveCorner = Instance.new("UICorner")
+	saveCorner.CornerRadius = UDim.new(0, 9)
+	saveCorner.Parent = saveBtn
+
+	local returnBtn = Instance.new("TextButton")
+	returnBtn.Name = "ReturnBtn"
+	returnBtn.Size = UDim2.new(0.5, -6, 1, -8)
+	returnBtn.Position = UDim2.new(0.5, 2, 0, 4)
+	returnBtn.BackgroundColor3 = Color3.fromRGB(2, 132, 199)
+	returnBtn.Te

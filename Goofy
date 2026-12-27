@@ -583,3 +583,281 @@ local function SetFullbrightNoFog(enabled)
 		end
 		SavedLighting = nil
 		table.clear(SavedAtmospheres)
+	end
+end
+
+local XRayEnabled = false
+local SavedTransparency = {}
+local XRayConn = nil
+
+local function IsCharacterPart(part)
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p.Character and part:IsDescendantOf(p.Character) then return true end
+	end
+	return false
+end
+
+local function ApplyXRayToPart(part)
+	if not part:IsA("BasePart") or IsCharacterPart(part) or part.Name:match("^AllESP_") then return end
+	if SavedTransparency[part] ~= nil then return end
+	SavedTransparency[part] = part.LocalTransparencyModifier
+	part.LocalTransparencyModifier = 0.72
+end
+
+local function SetXRay(enabled)
+	XRayEnabled = enabled
+	if XRayConn then XRayConn:Disconnect() XRayConn = nil end
+	if enabled then
+		for _, obj in ipairs(Workspace:GetDescendants()) do ApplyXRayToPart(obj) end
+		XRayConn = Workspace.DescendantAdded:Connect(function(obj)
+			if XRayEnabled then task.wait(0.1) ApplyXRayToPart(obj) end
+		end)
+	else
+		for part, mod in pairs(SavedTransparency) do
+			if part and part.Parent and part:IsA("BasePart") then part.LocalTransparencyModifier = mod end
+			SavedTransparency[part] = nil
+		end
+	end
+end
+
+local PlayerESPEnabled = false
+local PlayerHighlights = {}
+local PlayerESPConns = {}
+
+local function ClearPlayerESP()
+	for p, h in pairs(PlayerHighlights) do if h then h:Destroy() end PlayerHighlights[p] = nil end
+	for _, c in ipairs(PlayerESPConns) do c:Disconnect() end
+	table.clear(PlayerESPConns)
+end
+
+local function AttachPlayerHighlight(player)
+	if player == LocalPlayer or not player.Character then return end
+	if PlayerHighlights[player] then PlayerHighlights[player]:Destroy() end
+	local h = Instance.new("Highlight")
+	h.Name = "ChurrascoPlayerESP"
+	h.FillColor = Color3.fromRGB(56, 189, 248)
+	h.OutlineColor = Color3.new(1, 1, 1)
+	h.FillTransparency = 0.45
+	h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+	h.Adornee = player.Character
+	h.Parent = game:GetService("CoreGui")
+	PlayerHighlights[player] = h
+end
+
+local function SetPlayerESP(enabled)
+	PlayerESPEnabled = enabled
+	ClearPlayerESP()
+	if not enabled then return end
+	for _, p in ipairs(Players:GetPlayers()) do
+		AttachPlayerHighlight(p)
+		table.insert(PlayerESPConns, p.CharacterAdded:Connect(function()
+			task.wait(0.2)
+			if PlayerESPEnabled then AttachPlayerHighlight(p) end
+		end))
+	end
+	table.insert(PlayerESPConns, Players.PlayerAdded:Connect(function(p)
+		table.insert(PlayerESPConns, p.CharacterAdded:Connect(function()
+			task.wait(0.2)
+			if PlayerESPEnabled then AttachPlayerHighlight(p) end
+		end))
+	end))
+end
+
+local DuckChapter2Enabled = false
+local DuckHighlight = nil
+local DuckToken = 0
+
+local function ClearDuckESP()
+	DuckToken += 1
+	if DuckHighlight then DuckHighlight:Destroy() DuckHighlight = nil end
+	local coreGui = game:FindFirstChild("CoreGui")
+	local old = coreGui and coreGui:FindFirstChild("ChurrascoESP")
+	if old then old:Destroy() end
+end
+
+local function SetDuckChapter2ESP(enabled)
+	DuckChapter2Enabled = enabled
+	ClearDuckESP()
+	if not enabled then return end
+	local token = DuckToken
+	task.spawn(function()
+		local folder = Workspace:FindFirstChild("Monster") or Workspace:WaitForChild("Monster", 10)
+		if not folder or not DuckChapter2Enabled or token ~= DuckToken then return end
+		local target = folder:FindFirstChild("Gofan") or folder:WaitForChild("Gofan", 10)
+		if not target or not DuckChapter2Enabled or token ~= DuckToken then return end
+		local esp = Instance.new("Highlight")
+		esp.Name = "ChurrascoESP"
+		esp.FillColor = Color3.fromRGB(255, 0, 0)
+		esp.OutlineColor = Color3.new(1, 1, 1)
+		esp.FillTransparency = 0.5
+		esp.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+		esp.Adornee = target
+		esp.Parent = game:GetService("CoreGui")
+		DuckHighlight = esp
+	end)
+end
+
+local ESPConfig = { Gofan = false, Desk = false, Nightstand = false, Nightstand_Drawer = false }
+local HighlightsByName = { Gofan = {}, Desk = {}, Nightstand = {}, Nightstand_Drawer = {} }
+local ESPColors = {
+	Gofan = { Fill = Color3.fromRGB(255, 0, 0), Outline = Color3.new(1, 1, 1) },
+	Desk = { Fill = Color3.fromRGB(0, 170, 255), Outline = Color3.new(1, 1, 1) },
+	Nightstand = { Fill = Color3.fromRGB(255, 170, 0), Outline = Color3.new(1, 1, 1) },
+	Nightstand_Drawer = { Fill = Color3.fromRGB(85, 255, 127), Outline = Color3.new(1, 1, 1) }
+}
+
+local function GetRoom103Nightstand()
+	local h = Workspace:FindFirstChild("HotelHallways")
+	local r = h and h:FindFirstChild("Rooms")
+	local r103 = r and r:FindFirstChild("Room103")
+	return r103 and r103:FindFirstChild("Nightstand")
+end
+
+local function CreateHighlightForTarget(target, cat)
+	local bucket = HighlightsByName[cat]
+	if not bucket or bucket[target] then return end
+	if target:IsA("Model") or target:IsA("BasePart") then
+		local h = Instance.new("Highlight")
+		h.Name = "AllESP_" .. cat
+		h.Adornee = target
+		h.FillColor = ESPColors[cat].Fill
+		h.OutlineColor = ESPColors[cat].Outline
+		h.FillTransparency = 0.35
+		h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+		h.Parent = target
+		bucket[target] = h
+	end
+end
+
+local function ClearESPForName(cat)
+	for t, h in pairs(HighlightsByName[cat]) do
+		if h then h:Destroy() end
+		HighlightsByName[cat][t] = nil
+	end
+end
+
+local function RefreshESPForName(cat)
+	ClearESPForName(cat)
+	if not ESPConfig[cat] then return end
+	if cat == "Desk" then
+		local r103 = GetRoom103Nightstand()
+		if r103 then CreateHighlightForTarget(r103, "Desk") end
+	end
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+		if obj.Name == cat then CreateHighlightForTarget(obj, cat) end
+	end
+end
+
+local function SetESPState(cat, enabled)
+	ESPConfig[cat] = enabled
+	RefreshESPForName(cat)
+end
+
+Workspace.DescendantAdded:Connect(function(obj)
+	task.wait(0.2)
+	if not obj.Parent then return end
+	if ESPConfig.Desk and obj.Name == "Desk" then CreateHighlightForTarget(obj, "Desk") end
+	if ESPConfig[obj.Name] then CreateHighlightForTarget(obj, obj.Name) end
+end)
+
+-- ========================================================
+-- 6. INTERFAZ RAYFIELD
+-- ========================================================
+local UI = {}
+
+local function BuildUI()
+	local HomeTab = Window:CreateTab(T("tab_home"), 4483362458)
+	HomeTab:CreateSection(T("sec_welcome"))
+	HomeTab:CreateButton({ Name = T("btn_notify"), Callback = function()
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_loaded"), Duration = 3 })
+	end })
+	HomeTab:CreateButton({ Name = T("btn_stats"), Callback = function()
+		Rayfield:Notify({ Title = T("notify_title"), Content = string.format("FPS: %d | Ping: %d ms", CurrentFPS, GetPingMs()), Duration = 3 })
+	end })
+	HomeTab:CreateButton({ Name = T("btn_copy_pos"), Callback = function()
+		local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+		if not root then return end
+		local s = string.format("%.1f, %.1f, %.1f", root.Position.X, root.Position.Y, root.Position.Z)
+		local ok = type(setclipboard) == "function" and pcall(setclipboard, s)
+		Rayfield:Notify({ Title = T("notify_title"), Content = ok and (T("notify_pos_copied") .. " " .. s) or T("notify_clipboard_err"), Duration = 3 })
+	end })
+	UI.ControlsParagraph = HomeTab:CreateParagraph({ Title = T("para_controls_title"), Content = T("para_controls_body") })
+
+	local PlayerTab = Window:CreateTab(T("tab_player"), 4483362458)
+	PlayerTab:CreateSection(T("sec_speed_jump"))
+	PlayerTab:CreateSlider({ Name = T("slider_speed"), Range = {16, 150}, Increment = 1, Suffix = " Speed", CurrentValue = CurrentWalkSpeed, Flag = "Churrasco_Speed", Callback = function(v) CurrentWalkSpeed = v ApplyWalkSpeed(v) end })
+	PlayerTab:CreateToggle({ Name = T("toggle_inf_jump"), CurrentValue = InfiniteJumpEnabled, Flag = "Churrasco_InfJump", Callback = SetInfiniteJump })
+
+	PlayerTab:CreateSection(T("sec_fly_noclip"))
+	PlayerTab:CreateToggle({ Name = T("toggle_fly"), CurrentValue = FlyEnabled, Flag = "Churrasco_Fly", Callback = SetFly })
+	PlayerTab:CreateSlider({ Name = T("slider_fly_speed"), Range = {15, 200}, Increment = 5, Suffix = " Fly", CurrentValue = FlySpeed, Flag = "Churrasco_FlySpeed", Callback = function(v) FlySpeed = v end })
+	PlayerTab:CreateToggle({ Name = T("toggle_noclip"), CurrentValue = NoclipEnabled, Flag = "Churrasco_Noclip", Callback = SetNoclip })
+	PlayerTab:CreateToggle({ Name = T("toggle_antiafk"), CurrentValue = AntiAFKEnabled, Flag = "Churrasco_AntiAFK", Callback = SetAntiAFK })
+
+	PlayerTab:CreateSection(T("sec_teleport"))
+	PlayerTab:CreateToggle({ Name = T("toggle_mobile_pos_btn"), CurrentValue = MobilePosGuiEnabled, Flag = "Churrasco_MobileBtn_v2", Callback = SetMobilePosGuiEnabled })
+	PlayerTab:CreateButton({ Name = T("btn_save_pos"), Callback = function()
+		if SaveCurrentLocation() then Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_pos_saved"), Duration = 2 }) end
+	end })
+	PlayerTab:CreateButton({ Name = T("btn_return_pos"), Callback = function()
+		Rayfield:Notify({ Title = T("notify_title"), Content = ReturnToSavedLocation() and T("notify_returned") or T("notify_no_pos"), Duration = 2 })
+	end })
+	PlayerTab:CreateButton({ Name = T("btn_blink"), Callback = function() BlinkForward(14) end })
+	PlayerTab:CreateButton({ Name = T("btn_reset_char"), Callback = function()
+		local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+		if hum then hum.Health = 0 end
+	end })
+
+	local VisualTab = Window:CreateTab(T("tab_visuals"), 4483362458)
+	VisualTab:CreateSection(T("sec_vision"))
+	VisualTab:CreateToggle({ Name = T("toggle_fullbright_nofog"), CurrentValue = FullbrightNoFogEnabled, Flag = "Churrasco_Fullbright", Callback = SetFullbrightNoFog })
+	VisualTab:CreateToggle({ Name = T("toggle_xray"), CurrentValue = XRayEnabled, Flag = "Churrasco_XRay", Callback = SetXRay })
+	VisualTab:CreateToggle({ Name = T("toggle_player_esp"), CurrentValue = PlayerESPEnabled, Flag = "Churrasco_PlayerESP", Callback = SetPlayerESP })
+
+	VisualTab:CreateSection(T("sec_esp"))
+	VisualTab:CreateToggle({ Name = T("toggle_duck_ch2"), CurrentValue = DuckChapter2Enabled, Flag = "Churrasco_DuckCh2", Callback = SetDuckChapter2ESP })
+	VisualTab:CreateToggle({ Name = T("toggle_gofan"), CurrentValue = ESPConfig.Gofan, Flag = "Churrasco_Gofan", Callback = function(v) SetESPState("Gofan", v) end })
+	VisualTab:CreateToggle({ Name = T("toggle_desk"), CurrentValue = ESPConfig.Desk, Flag = "Churrasco_Desk", Callback = function(v) SetESPState("Desk", v) end })
+	VisualTab:CreateToggle({ Name = T("toggle_nightstand"), CurrentValue = ESPConfig.Nightstand, Flag = "Churrasco_Nightstand", Callback = function(v) SetESPState("Nightstand", v) end })
+	VisualTab:CreateToggle({ Name = T("toggle_drawer"), CurrentValue = ESPConfig.Nightstand_Drawer, Flag = "Churrasco_Drawer", Callback = function(v) SetESPState("Nightstand_Drawer", v) end })
+	VisualTab:CreateButton({ Name = T("btn_clear_esp"), Callback = function()
+		SetPlayerESP(false)
+		SetDuckChapter2ESP(false)
+		for name in pairs(ESPConfig) do SetESPState(name, false) end
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_esp_cleared"), Duration = 2 })
+	end })
+
+	VisualTab:CreateSection(T("sec_ch2_coming_soon"))
+	VisualTab:CreateButton({ Name = T("btn_ch2_coming_soon"), Callback = function()
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_ch2_coming_soon"), Duration = 2 })
+	end })
+
+	local ConfigTab = Window:CreateTab(T("tab_settings"), 4483362458)
+	ConfigTab:CreateSection(T("sec_config"))
+	ConfigTab:CreateDropdown({
+		Name = T("dropdown_lang"),
+		Options = { "Español", "English" },
+		CurrentOption = { CurrentLanguage == "en" and "English" or "Español" },
+		MultipleOptions = false,
+		Flag = "Churrasco_Lang",
+		Callback = function(opt)
+			local selected = type(opt) == "table" and opt[1] or opt
+			local nextLang = (selected == "English") and "en" or "es"
+			if nextLang ~= CurrentLanguage then
+				CurrentLanguage = nextLang
+				UpdateMobilePosLabels()
+				if UI.ControlsParagraph then
+					UI.ControlsParagraph:Set({ Title = T("para_controls_title"), Content = T("para_controls_body") })
+				end
+				Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_lang_changed"), Duration = 2.5 })
+			end
+		end
+	})
+	ConfigTab:CreateButton({ Name = T("btn_save"), Callback = function()
+		Rayfield:SaveConfiguration()
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_saved"), Duration = 2.5 })
+	end })
+end
+
+BuildUI()
+SetMobilePosGuiEnabled(MobilePosGuiEnabled)

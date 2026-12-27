@@ -1,9 +1,9 @@
 -- ========================================================
--- 1. CARGAR LA LIBRERÍA RAYFIELD
+-- 1. CARGAR RAYFIELD
 -- ========================================================
 local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
 
--- Servicios de Roblox
+-- Servicios
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local Lighting = game:GetService("Lighting")
@@ -14,9 +14,9 @@ local RunService = game:GetService("RunService")
 local LocalPlayer = Players.LocalPlayer
 
 -- ========================================================
--- 2. DICCIONARIO DE IDIOMAS (ESPAÑOL / INGLÉS)
+-- 2. IDIOMAS (ES / EN)
 -- ========================================================
-local CurrentLanguage = "es" -- "es" o "en"
+local CurrentLanguage = "es"
 
 local Texts = {
 	es = {
@@ -31,49 +31,49 @@ local Texts = {
 		btn_notify = "🔔 Mostrar Notificación / Show Notification",
 		btn_stats = "📊 FPS y Ping / FPS & Ping",
 		btn_copy_pos = "📍 Copiar coordenadas / Copy coords",
-		notify_pos_copied = "Coordenadas copiadas / Coordinates copied.",
-		notify_clipboard_err = "Sin soporte de portapapeles / No clipboard support.",
+		notify_pos_copied = "Coordenadas copiadas.",
+		notify_clipboard_err = "Sin soporte de portapapeles.",
 		notify_title = "🍖 Churrasco",
-		notify_loaded = "Menú cargado / Menu loaded: Velocidad, Vuelo, Noclip, Anti-AFK, XRay, Ubicación y ESP.",
-		para_controls_title = "🎮 Controles Rápidos / Quick Controls",
-		para_controls_body = "Vuelo PC: WASD, Espacio/E subir, Ctrl/Q bajar. Mobile: joystick según cámara. ESP Desk marca todos los Desk y Room103/Nightstand.",
-		sec_speed_jump = "⚡ Velocidad y Salto / Speed & Jump",
-		slider_speed = "🏃 Velocidad (WalkSpeed) / Walk Speed",
-		toggle_inf_jump = "🦘 Salto Infinito / Infinite Jump",
-		sec_fly_noclip = "🕊️ Vuelo y Noclip / Fly & Noclip",
-		toggle_fly = "🕊️ Vuelo (Fly) / Fly",
-		slider_fly_speed = "🚀 Velocidad de Vuelo / Fly Speed",
+		notify_loaded = "Menú cargado con Velocidad, Vuelo, Noclip, Anti-AFK, XRay, Ubicación y ESP.",
+		para_controls_title = "🎮 Controles Rápidos",
+		para_controls_body = "PC: WASD, Espacio/E subir, Ctrl/Q bajar. Mobile: joystick según cámara. Desk ESP marca Desk y Room103/Nightstand.",
+		sec_speed_jump = "⚡ Velocidad y Salto",
+		slider_speed = "🏃 Velocidad (WalkSpeed)",
+		toggle_inf_jump = "🦘 Salto Infinito",
+		sec_fly_noclip = "🕊️ Vuelo y Noclip",
+		toggle_fly = "🕊️ Vuelo (Fly)",
+		slider_fly_speed = "🚀 Velocidad de Vuelo",
 		toggle_noclip = "👻 Noclip",
 		toggle_antiafk = "🛡️ Anti-AFK",
-		sec_teleport = "📌 Ubicación y Teleport / Location & Teleport",
-		toggle_mobile_pos_btn = "📱 Botón Mobile (Guardar/Volver) / Mobile Btn",
-		btn_save_pos = "💾 Guardar ubicación / Save location",
-		btn_return_pos = "↩️ Volver / Return",
-		btn_blink = "✨ Teleport al frente / Blink forward",
-		btn_reset_char = "💀 Reiniciar personaje / Reset character",
-		mobile_save = "💾 Guardar / Save",
-		mobile_return = "↩️ Volver / Return",
-		notify_pos_saved = "Ubicación guardada / Location saved.",
-		notify_no_pos = "Guarda una ubicación primero / Save first.",
-		notify_returned = "Volviste a la ubicación / Returned to saved location.",
-		sec_vision = "🔭 Visión / Vision",
-		toggle_fullbright_nofog = "☀️ Full brillo y No Fog / Fullbright & No Fog",
+		sec_teleport = "📌 Ubicación y Teleport",
+		toggle_mobile_pos_btn = "📱 Botón Mobile (Guardar/Volver)",
+		btn_save_pos = "💾 Guardar ubicación",
+		btn_return_pos = "↩️ Volver",
+		btn_blink = "✨ Teleport al frente",
+		btn_reset_char = "💀 Reiniciar personaje",
+		mobile_save = "💾 Guardar",
+		mobile_return = "↩️ Volver",
+		notify_pos_saved = "Ubicación guardada.",
+		notify_no_pos = "Guarda una ubicación primero.",
+		notify_returned = "Volviste a la ubicación guardada.",
+		sec_vision = "🔭 Visión",
+		toggle_fullbright_nofog = "☀️ Full brillo y No Fog",
 		toggle_xray = "🔎 XRay",
-		toggle_player_esp = "👥 ESP Jugadores / Player ESP",
-		sec_esp = "🎯 ESP Objetos / Object ESP",
+		toggle_player_esp = "👥 ESP Jugadores",
+		sec_esp = "🎯 ESP Objetos",
 		toggle_duck_ch2 = "🦆 Donald Duck ESP / Chapter 2",
 		toggle_gofan = "👾 ESP Goof (Gofan)",
 		toggle_desk = "🪑 ESP Desk (Todos + Room103 Nightstand)",
 		toggle_nightstand = "🛏️ ESP Nightstand",
 		toggle_drawer = "🗄️ ESP Nightstand Drawer",
-		btn_clear_esp = "🧹 Desactivar Todo el ESP / Clear All ESP",
-		sec_ch2_coming_soon = "⏳ Próximamente / Coming Soon",
-		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon (Próximamente)",
+		btn_clear_esp = "🧹 Desactivar Todo el ESP",
+		sec_ch2_coming_soon = "⏳ Próximamente",
+		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon",
 		notify_ch2_coming_soon = "Chapter 2 items coming soon en Churrasco.",
-		notify_esp_cleared = "Resaltados limpiados / Highlights cleared.",
-		sec_config = "🛠️ Opciones / Options",
+		notify_esp_cleared = "Resaltados limpiados.",
+		sec_config = "🛠️ Opciones",
 		dropdown_lang = "🌐 Idioma / Language",
-		btn_save = "💽 Guardar Configuración / Save Config",
+		btn_save = "💽 Guardar Configuración",
 		notify_saved = "Guardado en ChurrascoConfig/Configuracion.",
 		notify_lang_changed = "Idioma cambiado a Español."
 	},
@@ -86,52 +86,52 @@ local Texts = {
 		tab_visuals = "👁️ Visuals / Visuales",
 		tab_settings = "⚙️ Settings / Ajustes",
 		sec_welcome = "👋 Welcome / Bienvenida",
-		btn_notify = "🔔 Show Notification / Mostrar Notificación",
-		btn_stats = "📊 FPS & Ping / FPS y Ping",
-		btn_copy_pos = "📍 Copy coords / Copiar coordenadas",
-		notify_pos_copied = "Coordinates copied / Coordenadas copiadas.",
-		notify_clipboard_err = "No clipboard support / Sin soporte de portapapeles.",
+		btn_notify = "🔔 Show Notification",
+		btn_stats = "📊 FPS & Ping",
+		btn_copy_pos = "📍 Copy coords",
+		notify_pos_copied = "Coordinates copied.",
+		notify_clipboard_err = "No clipboard support.",
 		notify_title = "🍖 Churrasco",
-		notify_loaded = "Menu loaded / Menú cargado: Speed, Fly, Noclip, Anti-AFK, XRay, Location & ESP.",
-		para_controls_title = "🎮 Quick Controls / Controles Rápidos",
-		para_controls_body = "PC Fly: WASD, Space/E up, Ctrl/Q down. Mobile: joystick relative to camera. Desk ESP highlights all Desk & Room103/Nightstand.",
-		sec_speed_jump = "⚡ Speed & Jump / Velocidad y Salto",
-		slider_speed = "🏃 Walk Speed / Velocidad",
-		toggle_inf_jump = "🦘 Infinite Jump / Salto Infinito",
-		sec_fly_noclip = "🕊️ Fly & Noclip / Vuelo y Noclip",
-		toggle_fly = "🕊️ Fly / Vuelo",
-		slider_fly_speed = "🚀 Fly Speed / Velocidad de Vuelo",
+		notify_loaded = "Menu loaded with Speed, Fly, Noclip, Anti-AFK, XRay, Location & ESP.",
+		para_controls_title = "🎮 Quick Controls",
+		para_controls_body = "PC: WASD, Space/E up, Ctrl/Q down. Mobile: joystick relative to camera. Desk ESP highlights Desk & Room103/Nightstand.",
+		sec_speed_jump = "⚡ Speed & Jump",
+		slider_speed = "🏃 Walk Speed",
+		toggle_inf_jump = "🦘 Infinite Jump",
+		sec_fly_noclip = "🕊️ Fly & Noclip",
+		toggle_fly = "🕊️ Fly",
+		slider_fly_speed = "🚀 Fly Speed",
 		toggle_noclip = "👻 Noclip",
 		toggle_antiafk = "🛡️ Anti-AFK",
-		sec_teleport = "📌 Location & Teleport / Ubicación",
-		toggle_mobile_pos_btn = "📱 Mobile Btn / Botón Mobile (Save/Return)",
-		btn_save_pos = "💾 Save location / Guardar ubicación",
-		btn_return_pos = "↩️ Return / Volver",
-		btn_blink = "✨ Blink forward / Teleport al frente",
-		btn_reset_char = "💀 Reset character / Reiniciar personaje",
-		mobile_save = "💾 Save / Guardar",
-		mobile_return = "↩️ Return / Volver",
-		notify_pos_saved = "Location saved / Ubicación guardada.",
-		notify_no_pos = "Save first / Guarda una ubicación primero.",
-		notify_returned = "Returned to saved location / Volviste.",
-		sec_vision = "🔭 Vision / Visión",
-		toggle_fullbright_nofog = "☀️ Fullbright & No Fog / Full brillo",
+		sec_teleport = "📌 Location & Teleport",
+		toggle_mobile_pos_btn = "📱 Mobile Btn (Save/Return)",
+		btn_save_pos = "💾 Save location",
+		btn_return_pos = "↩️ Return",
+		btn_blink = "✨ Blink forward",
+		btn_reset_char = "💀 Reset character",
+		mobile_save = "💾 Save",
+		mobile_return = "↩️ Return",
+		notify_pos_saved = "Location saved.",
+		notify_no_pos = "Save a location first.",
+		notify_returned = "Returned to saved location.",
+		sec_vision = "🔭 Vision",
+		toggle_fullbright_nofog = "☀️ Fullbright & No Fog",
 		toggle_xray = "🔎 XRay",
-		toggle_player_esp = "👥 Player ESP / ESP Jugadores",
-		sec_esp = "🎯 Object ESP / ESP Objetos",
+		toggle_player_esp = "👥 Player ESP",
+		sec_esp = "🎯 Object ESP",
 		toggle_duck_ch2 = "🦆 Donald Duck ESP / Chapter 2",
 		toggle_gofan = "👾 ESP Goof (Gofan)",
 		toggle_desk = "🪑 ESP Desk (All + Room103 Nightstand)",
 		toggle_nightstand = "🛏️ ESP Nightstand",
 		toggle_drawer = "🗄️ ESP Nightstand Drawer",
-		btn_clear_esp = "🧹 Clear All ESP / Desactivar Todo",
-		sec_ch2_coming_soon = "⏳ Coming Soon / Próximamente",
+		btn_clear_esp = "🧹 Clear All ESP",
+		sec_ch2_coming_soon = "⏳ Coming Soon",
 		btn_ch2_coming_soon = "🚧 Chapter 2 items coming soon",
 		notify_ch2_coming_soon = "Chapter 2 items coming soon in Churrasco.",
-		notify_esp_cleared = "Highlights cleared / Resaltados limpiados.",
-		sec_config = "🛠️ Options / Opciones",
+		notify_esp_cleared = "Highlights cleared.",
+		sec_config = "🛠️ Options",
 		dropdown_lang = "🌐 Language / Idioma",
-		btn_save = "💽 Save Config / Guardar Configuración",
+		btn_save = "💽 Save Config",
 		notify_saved = "Saved to ChurrascoConfig/Configuracion.",
 		notify_lang_changed = "Language switched to English."
 	}
@@ -143,7 +143,7 @@ local function T(key)
 end
 
 -- ========================================================
--- 3. CREAR LA VENTANA PRINCIPAL (CHURRASCO - TEMA AZUL/OCEAN)
+-- 3. VENTANA PRINCIPAL (TEMA OCEAN)
 -- ========================================================
 local WindowConfig = {
 	Name = T("window_name"),
@@ -163,64 +163,26 @@ local okWindow, Window = pcall(function()
 end)
 
 if not okWindow or not Window then
-	WindowConfig.Theme = "Default"
-	okWindow, Window = pcall(function()
-		return Rayfield:CreateWindow(WindowConfig)
-	end)
-end
-if not okWindow or not Window then
 	WindowConfig.Theme = nil
 	Window = Rayfield:CreateWindow(WindowConfig)
 end
 
--- Respaldo visual azul para bordes si el ejecutor ignora Theme
-task.spawn(function()
-	task.wait(0.4)
-	local coreGui = game:FindFirstChild("CoreGui")
-	if not coreGui then return end
-	for _, gui in ipairs(coreGui:GetChildren()) do
-		if gui:IsA("ScreenGui") and gui.Name ~= "ChurrascoMobilePosGui" then
-			for _, frame in ipairs(gui:GetDescendants()) do
-				if frame:IsA("UIStroke") and (
-					frame.Color == Color3.fromRGB(168, 85, 247) or
-					frame.Color == Color3.fromRGB(220, 38, 38)
-				) then
-					frame.Color = Color3.fromRGB(56, 189, 248)
-				end
-			end
-		end
+-- ========================================================
+-- 4. FPS, PING, MOVIMIENTO Y UBICACIÓN
+-- ========================================================
+local FrameCount = 0
+local AccumTime = 0
+local CurrentFPS = 60
+
+RunService.RenderStepped:Connect(function(dt)
+	FrameCount += 1
+	AccumTime += dt
+	if AccumTime >= 0.5 then
+		CurrentFPS = math.floor((FrameCount / AccumTime) + 0.5)
+		FrameCount = 0
+		AccumTime = 0
 	end
 end)
-
--- ========================================================
--- 4. LÓGICA DE MOVIMIENTO, UTILIDADES Y UBICACIÓN
--- ========================================================
-local CurrentWalkSpeed = 16
-local InfiniteJumpEnabled = false
-local JumpConnection = nil
-
--- Noclip
-local NoclipEnabled = false
-local NoclipConnection = nil
-local SavedCollisions = {}
-
--- Anti-AFK
-local AntiAFKEnabled = false
-local AntiAFKConnection = nil
-
--- Vuelo (Fly - PC + Mobile)
-local FlyEnabled = false
-local FlySpeed = 50
-local FlyConnection = nil
-local FlyBodyVelocity = nil
-local FlyBodyGyro = nil
-
--- Guardar / Volver + Botón flotante para Mobile
-local SavedLocationCFrame = nil
-local MobilePosGuiEnabled = false
-local MobilePosGui = nil
-local MobileSaveBtn = nil
-local MobileReturnBtn = nil
 
 local function GetPingMs()
 	local ok, ping = pcall(function()
@@ -229,34 +191,46 @@ local function GetPingMs()
 	return ok and math.floor(ping + 0.5) or 0
 end
 
-local function GetFPS()
-	local dt = RunService.RenderStepped:Wait()
-	return dt > 0 and math.floor((1 / dt) + 0.5) or 60
-end
+local CurrentWalkSpeed = 16
+local InfiniteJumpEnabled = false
+local JumpConnection = nil
+
+local NoclipEnabled = false
+local NoclipConnection = nil
+local SavedCollisions = {}
+
+local AntiAFKEnabled = false
+local AntiAFKConnection = nil
+
+local FlyEnabled = false
+local FlySpeed = 50
+local FlyConnection = nil
+local FlyBodyVelocity = nil
+local FlyBodyGyro = nil
+
+local SavedLocationCFrame = nil
+local MobilePosGuiEnabled = false
+local MobilePosGui = nil
+local MobileSaveBtn = nil
+local MobileReturnBtn = nil
+local DragInputConn = nil
 
 local function ApplyWalkSpeed(speed)
-	local character = LocalPlayer.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if humanoid then
-		humanoid.WalkSpeed = speed
+	local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum.WalkSpeed = speed
 	end
 end
 
 local function SetInfiniteJump(enabled)
 	InfiniteJumpEnabled = enabled
-
-	if JumpConnection then
-		JumpConnection:Disconnect()
-		JumpConnection = nil
-	end
-
+	if JumpConnection then JumpConnection:Disconnect() JumpConnection = nil end
 	if enabled then
 		JumpConnection = UserInputService.JumpRequest:Connect(function()
 			if not InfiniteJumpEnabled then return end
-			local character = LocalPlayer.Character
-			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-			if humanoid then
-				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+			local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+			if hum then
+				hum:ChangeState(Enum.HumanoidStateType.Jumping)
 			end
 		end)
 	end
@@ -264,10 +238,7 @@ end
 
 local function SetAntiAFK(enabled)
 	AntiAFKEnabled = enabled
-	if AntiAFKConnection then
-		AntiAFKConnection:Disconnect()
-		AntiAFKConnection = nil
-	end
+	if AntiAFKConnection then AntiAFKConnection:Disconnect() AntiAFKConnection = nil end
 	if enabled then
 		AntiAFKConnection = LocalPlayer.Idled:Connect(function()
 			if not AntiAFKEnabled then return end
@@ -291,19 +262,11 @@ end
 
 local function SetNoclip(enabled)
 	NoclipEnabled = enabled
-
-	if NoclipConnection then
-		NoclipConnection:Disconnect()
-		NoclipConnection = nil
-	end
-
+	if NoclipConnection then NoclipConnection:Disconnect() NoclipConnection = nil end
 	if enabled then
 		NoclipConnection = RunService.Stepped:Connect(function()
-			if not NoclipEnabled then return end
-			local character = LocalPlayer.Character
-			if not character then return end
-
-			for _, part in ipairs(character:GetDescendants()) do
+			if not NoclipEnabled or not LocalPlayer.Character then return end
+			for _, part in ipairs(LocalPlayer.Character:GetDescendants()) do
 				if part:IsA("BasePart") then
 					if SavedCollisions[part] == nil then
 						SavedCollisions[part] = part.CanCollide
@@ -318,200 +281,142 @@ local function SetNoclip(enabled)
 end
 
 local function CleanupFlyInstances()
-	local character = LocalPlayer.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
-	if rootPart then
+	local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if root then
 		for _, name in ipairs({ "ChurrascoFlyVelocity", "ChurrascoFlyGyro" }) do
-			local old = rootPart:FindFirstChild(name)
+			local old = root:FindFirstChild(name)
 			if old then old:Destroy() end
 		end
 	end
-	if FlyBodyVelocity then
-		FlyBodyVelocity:Destroy()
-		FlyBodyVelocity = nil
-	end
-	if FlyBodyGyro then
-		FlyBodyGyro:Destroy()
-		FlyBodyGyro = nil
-	end
+	if FlyBodyVelocity then FlyBodyVelocity:Destroy() FlyBodyVelocity = nil end
+	if FlyBodyGyro then FlyBodyGyro:Destroy() FlyBodyGyro = nil end
 end
 
 local function SetFly(enabled)
 	FlyEnabled = enabled
-
-	if FlyConnection then
-		FlyConnection:Disconnect()
-		FlyConnection = nil
-	end
-
+	if FlyConnection then FlyConnection:Disconnect() FlyConnection = nil end
 	CleanupFlyInstances()
 
-	local character = LocalPlayer.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	local char = LocalPlayer.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local root = char and char:FindFirstChild("HumanoidRootPart")
 
 	if not enabled then
-		if humanoid then
-			humanoid.PlatformStand = false
-			humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+		if hum then
+			hum.PlatformStand = false
+			hum:ChangeState(Enum.HumanoidStateType.GettingUp)
 		end
 		return
 	end
-
-	if not rootPart or not humanoid then
+	if not hum or not root then
 		FlyEnabled = false
 		return
 	end
 
-	humanoid.PlatformStand = true
+	hum.PlatformStand = true
 
 	FlyBodyVelocity = Instance.new("BodyVelocity")
 	FlyBodyVelocity.Name = "ChurrascoFlyVelocity"
 	FlyBodyVelocity.MaxForce = Vector3.new(1e5, 1e5, 1e5)
 	FlyBodyVelocity.Velocity = Vector3.zero
-	FlyBodyVelocity.Parent = rootPart
+	FlyBodyVelocity.Parent = root
 
 	FlyBodyGyro = Instance.new("BodyGyro")
 	FlyBodyGyro.Name = "ChurrascoFlyGyro"
 	FlyBodyGyro.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
 	FlyBodyGyro.P = 1e4
-	FlyBodyGyro.CFrame = rootPart.CFrame
-	FlyBodyGyro.Parent = rootPart
+	FlyBodyGyro.CFrame = root.CFrame
+	FlyBodyGyro.Parent = root
 
 	FlyConnection = RunService.RenderStepped:Connect(function()
 		if not FlyEnabled then return end
-		local char = LocalPlayer.Character
-		local hrp = char and char:FindFirstChild("HumanoidRootPart")
-		local hum = char and char:FindFirstChildOfClass("Humanoid")
-		local camera = Workspace.CurrentCamera
+		local c = LocalPlayer.Character
+		local hrp = c and c:FindFirstChild("HumanoidRootPart")
+		local h = c and c:FindFirstChildOfClass("Humanoid")
+		local cam = Workspace.CurrentCamera
+		if not hrp or not h or not cam or not FlyBodyVelocity or not FlyBodyGyro then return end
 
-		if not hrp or not hum or not camera or not FlyBodyVelocity or not FlyBodyGyro then
-			return
-		end
-
-		if FlyBodyVelocity.Parent ~= hrp then
-			FlyBodyVelocity.Parent = hrp
-		end
-		if FlyBodyGyro.Parent ~= hrp then
-			FlyBodyGyro.Parent = hrp
-		end
-
-		hum.PlatformStand = true
+		if FlyBodyVelocity.Parent ~= hrp then FlyBodyVelocity.Parent = hrp end
+		if FlyBodyGyro.Parent ~= hrp then FlyBodyGyro.Parent = hrp end
+		h.PlatformStand = true
 
 		local moveDir = Vector3.zero
-		local camLook = camera.CFrame.LookVector
-		local camRight = camera.CFrame.RightVector
+		local camLook = cam.CFrame.LookVector
+		local camRight = cam.CFrame.RightVector
 
 		if not UserInputService.GamepadEnabled then
-			if UserInputService:IsKeyDown(Enum.KeyCode.W) then
-				moveDir += camLook
-			end
-			if UserInputService:IsKeyDown(Enum.KeyCode.S) then
-				moveDir -= camLook
-			end
-			if UserInputService:IsKeyDown(Enum.KeyCode.A) then
-				moveDir -= camRight
-			end
-			if UserInputService:IsKeyDown(Enum.KeyCode.D) then
-				moveDir += camRight
-			end
-			if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
-				moveDir += Vector3.new(0, 1, 0)
-			end
-			if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
-				moveDir -= Vector3.new(0, 1, 0)
-			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir += camLook end
+			if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir -= camLook end
+			if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveDir -= camRight end
+			if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveDir += camRight end
+			if UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then moveDir += Vector3.yAxis end
+			if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then moveDir -= Vector3.yAxis end
 		end
 
-		local joyDir = hum.MoveDirection
+		local joyDir = h.MoveDirection
 		if joyDir.Magnitude > 0.05 then
 			local flatLook = Vector3.new(camLook.X, 0, camLook.Z)
 			local flatRight = Vector3.new(camRight.X, 0, camRight.Z)
 			if flatLook.Magnitude > 0 then flatLook = flatLook.Unit end
 			if flatRight.Magnitude > 0 then flatRight = flatRight.Unit end
-
-			local forwardAmt = joyDir:Dot(flatLook)
-			local rightAmt = joyDir:Dot(flatRight)
-			local verticalAmt = (UserInputService.TouchEnabled and math.abs(camLook.Y) > 0.25) and (forwardAmt * camLook.Y * 1.35) or 0
-
-			moveDir += (flatLook * forwardAmt) + (flatRight * rightAmt) + Vector3.new(0, verticalAmt, 0)
+			local fwd = joyDir:Dot(flatLook)
+			local rgt = joyDir:Dot(flatRight)
+			local vert = (UserInputService.TouchEnabled and math.abs(camLook.Y) > 0.25) and (fwd * camLook.Y * 1.35) or 0
+			moveDir += (flatLook * fwd) + (flatRight * rgt) + Vector3.new(0, vert, 0)
 		end
 
-		if moveDir.Magnitude > 0 then
-			moveDir = moveDir.Unit
-		end
-
+		if moveDir.Magnitude > 0 then moveDir = moveDir.Unit end
 		FlyBodyVelocity.Velocity = moveDir * FlySpeed
 		FlyBodyGyro.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + camLook)
 	end)
 end
 
-local function TeleportCharacterToCFrame(targetCFrame)
-	local character = LocalPlayer.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
-	if not rootPart then return false end
-
-	rootPart.AssemblyLinearVelocity = Vector3.zero
-	rootPart.AssemblyAngularVelocity = Vector3.zero
-	rootPart.CFrame = targetCFrame + Vector3.new(0, 3, 0)
+local function TeleportToCFrame(cf)
+	local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if not root then return false end
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.AssemblyAngularVelocity = Vector3.zero
+	root.CFrame = cf + Vector3.new(0, 3, 0)
 	return true
 end
 
-local function BlinkForward(distance)
-	local character = LocalPlayer.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
-	local camera = Workspace.CurrentCamera
-	if not rootPart or not camera then return false end
-
-	local look = Vector3.new(camera.CFrame.LookVector.X, 0, camera.CFrame.LookVector.Z)
-	if look.Magnitude < 0.05 then
-		look = rootPart.CFrame.LookVector
-	else
-		look = look.Unit
-	end
-
-	rootPart.AssemblyLinearVelocity = Vector3.zero
-	rootPart.CFrame = CFrame.new(rootPart.Position + look * (distance or 14), rootPart.Position + look * ((distance or 14) + 1))
-	return true
+local function BlinkForward(dist)
+	local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	local cam = Workspace.CurrentCamera
+	if not root or not cam then return end
+	local look = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+	look = look.Magnitude > 0.05 and look.Unit or root.CFrame.LookVector
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.CFrame = CFrame.new(root.Position + look * dist, root.Position + look * (dist + 1))
 end
 
 local function SaveCurrentLocation()
-	local character = LocalPlayer.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
-	if not rootPart then return false end
-
-	SavedLocationCFrame = rootPart.CFrame
+	local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if not root then return false end
+	SavedLocationCFrame = root.CFrame
 	return true
 end
 
 local function ReturnToSavedLocation()
 	if not SavedLocationCFrame then return false end
-	return TeleportCharacterToCFrame(SavedLocationCFrame)
+	return TeleportToCFrame(SavedLocationCFrame)
 end
 
 local function UpdateMobilePosLabels()
-	if MobileSaveBtn then
-		MobileSaveBtn.Text = T("mobile_save")
-	end
-	if MobileReturnBtn then
-		MobileReturnBtn.Text = T("mobile_return")
-	end
+	if MobileSaveBtn then MobileSaveBtn.Text = T("mobile_save") end
+	if MobileReturnBtn then MobileReturnBtn.Text = T("mobile_return") end
 end
 
 local function DestroyMobilePosGui()
-	if MobilePosGui then
-		MobilePosGui:Destroy()
-		MobilePosGui = nil
-	end
+	if DragInputConn then DragInputConn:Disconnect() DragInputConn = nil end
+	if MobilePosGui then MobilePosGui:Destroy() MobilePosGui = nil end
 	MobileSaveBtn = nil
 	MobileReturnBtn = nil
 end
 
 local function MakeFrameDraggable(frame)
 	local dragging = false
-	local dragInput = nil
-	local dragStart = nil
-	local startPos = nil
+	local dragInput, dragStart, startPos
 
 	frame.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -519,7 +424,6 @@ local function MakeFrameDraggable(frame)
 			dragInput = input
 			dragStart = input.Position
 			startPos = frame.Position
-
 			input.Changed:Connect(function()
 				if input.UserInputState == Enum.UserInputState.End then
 					dragging = false
@@ -534,27 +438,20 @@ local function MakeFrameDraggable(frame)
 		end
 	end)
 
-	UserInputService.InputChanged:Connect(function(input)
+	DragInputConn = UserInputService.InputChanged:Connect(function(input)
 		if dragging and input == dragInput and dragStart and startPos then
 			local delta = input.Position - dragStart
-			frame.Position = UDim2.new(
-				startPos.X.Scale,
-				startPos.X.Offset + delta.X,
-				startPos.Y.Scale,
-				startPos.Y.Offset + delta.Y
-			)
+			frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
 		end
 	end)
 end
 
 local function SetMobilePosGuiEnabled(enabled)
 	MobilePosGuiEnabled = enabled
-
 	if not enabled then
 		DestroyMobilePosGui()
 		return
 	end
-
 	if MobilePosGui then
 		MobilePosGui.Enabled = true
 		UpdateMobilePosLabels()
@@ -567,15 +464,12 @@ local function SetMobilePosGuiEnabled(enabled)
 	gui.IgnoreGuiInset = true
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-	local okParent = pcall(function()
-		gui.Parent = game:GetService("CoreGui")
-	end)
+	local okParent = pcall(function() gui.Parent = game:GetService("CoreGui") end)
 	if not okParent or not gui.Parent then
 		gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 	end
 
 	local holder = Instance.new("Frame")
-	holder.Name = "Holder"
 	holder.Size = UDim2.fromOffset(220, 48)
 	holder.Position = UDim2.new(0.5, -110, 0.82, 0)
 	holder.BackgroundColor3 = Color3.fromRGB(15, 36, 58)
@@ -583,34 +477,109 @@ local function SetMobilePosGuiEnabled(enabled)
 	holder.BorderSizePixel = 0
 	holder.Active = true
 	holder.Parent = gui
+	Instance.new("UICorner", holder).CornerRadius = UDim.new(0, 12)
 
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 12)
-	corner.Parent = holder
-
-	local stroke = Instance.new("UIStroke")
+	local stroke = Instance.new("UIStroke", holder)
 	stroke.Color = Color3.fromRGB(56, 189, 248)
 	stroke.Thickness = 1.5
-	stroke.Parent = holder
 
 	local saveBtn = Instance.new("TextButton")
-	saveBtn.Name = "SaveBtn"
 	saveBtn.Size = UDim2.new(0.5, -6, 1, -8)
 	saveBtn.Position = UDim2.fromOffset(4, 4)
 	saveBtn.BackgroundColor3 = Color3.fromRGB(3, 105, 161)
-	saveBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	saveBtn.TextColor3 = Color3.new(1, 1, 1)
 	saveBtn.Font = Enum.Font.GothamBold
 	saveBtn.TextSize = 12
-	saveBtn.AutoButtonColor = true
 	saveBtn.Parent = holder
-
-	local saveCorner = Instance.new("UICorner")
-	saveCorner.CornerRadius = UDim.new(0, 9)
-	saveCorner.Parent = saveBtn
+	Instance.new("UICorner", saveBtn).CornerRadius = UDim.new(0, 9)
 
 	local returnBtn = Instance.new("TextButton")
-	returnBtn.Name = "ReturnBtn"
 	returnBtn.Size = UDim2.new(0.5, -6, 1, -8)
 	returnBtn.Position = UDim2.new(0.5, 2, 0, 4)
 	returnBtn.BackgroundColor3 = Color3.fromRGB(2, 132, 199)
-	returnBtn.Te
+	returnBtn.TextColor3 = Color3.new(1, 1, 1)
+	returnBtn.Font = Enum.Font.GothamBold
+	returnBtn.TextSize = 12
+	returnBtn.Parent = holder
+	Instance.new("UICorner", returnBtn).CornerRadius = UDim.new(0, 9)
+
+	MakeFrameDraggable(holder)
+
+	saveBtn.MouseButton1Click:Connect(function()
+		if SaveCurrentLocation() then
+			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_pos_saved"), Duration = 2 })
+		end
+	end)
+	returnBtn.MouseButton1Click:Connect(function()
+		if ReturnToSavedLocation() then
+			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_returned"), Duration = 2 })
+		else
+			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_no_pos"), Duration = 2 })
+		end
+	end)
+
+	MobilePosGui = gui
+	MobileSaveBtn = saveBtn
+	MobileReturnBtn = returnBtn
+	UpdateMobilePosLabels()
+end
+
+LocalPlayer.CharacterAdded:Connect(function(char)
+	CleanupFlyInstances()
+	table.clear(SavedCollisions)
+	char:WaitForChild("Humanoid", 5)
+	char:WaitForChild("HumanoidRootPart", 5)
+	task.wait(0.1)
+	ApplyWalkSpeed(CurrentWalkSpeed)
+	if FlyEnabled then SetFly(true) end
+end)
+
+-- ========================================================
+-- 5. VISUALES Y ESP
+-- ========================================================
+local FullbrightNoFogEnabled = false
+local SavedLighting = nil
+local SavedAtmospheres = {}
+local LightingConn = nil
+
+local function ApplyFullbrightNoFog()
+	Lighting.Brightness = 2.5
+	Lighting.GlobalShadows = false
+	Lighting.Ambient = Color3.new(1, 1, 1)
+	Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+	Lighting.FogStart = 1e6
+	Lighting.FogEnd = 1e6
+	for _, obj in ipairs(Lighting:GetDescendants()) do
+		if obj:IsA("Atmosphere") then
+			if SavedAtmospheres[obj] == nil then SavedAtmospheres[obj] = obj.Density end
+			obj.Density = 0
+		end
+	end
+end
+
+local function SetFullbrightNoFog(enabled)
+	FullbrightNoFogEnabled = enabled
+	if LightingConn then LightingConn:Disconnect() LightingConn = nil end
+	if enabled then
+		if not SavedLighting then
+			SavedLighting = {
+				Brightness = Lighting.Brightness,
+				GlobalShadows = Lighting.GlobalShadows,
+				Ambient = Lighting.Ambient,
+				OutdoorAmbient = Lighting.OutdoorAmbient,
+				FogStart = Lighting.FogStart,
+				FogEnd = Lighting.FogEnd,
+				FogColor = Lighting.FogColor
+			}
+		end
+		ApplyFullbrightNoFog()
+		LightingConn = RunService.RenderStepped:Connect(function()
+			if FullbrightNoFogEnabled then ApplyFullbrightNoFog() end
+		end)
+	elseif SavedLighting then
+		for k, v in pairs(SavedLighting) do Lighting[k] = v end
+		for atm, density in pairs(SavedAtmospheres) do
+			if atm and atm.Parent then atm.Density = density end
+		end
+		SavedLighting = nil
+		table.clear(SavedAtmosp

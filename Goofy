@@ -656,7 +656,46 @@ local function BuildUI()
 				Title = T("notify_title"),
 				Content = T("notify_saved"),
 				Duration = 3
-			})
+			})local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Churrasco Hub",
+    LoadingTitle = "Churrasco Hub",
+    LoadingSubtitle = "Gofan ESP",
+    ConfigurationSaving = false
+})
+
+local Tab = Window:CreateTab("ESP", 4483362458)
+
+local Section = Tab:CreateSection("Monster ESP")
+
+local esp
+
+Tab:CreateToggle({
+    Name = "Gofan ESP",
+    CurrentValue = false,
+    Flag = "GofanESP",
+    Callback = function(Value)
+        if Value then
+            local target = workspace.Monster:WaitForChild("Gofan")
+
+            esp = Instance.new("Highlight")
+            esp.Name = "ChurrascoESP"
+            esp.FillColor = Color3.fromRGB(255, 0, 0)
+            esp.OutlineColor = Color3.fromRGB(255, 255, 255)
+            esp.FillTransparency = 0.5
+            esp.OutlineTransparency = 0
+            esp.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            esp.Adornee = target
+            esp.Parent = game.CoreGui
+        else
+            if esp then
+                esp:Destroy()
+                esp = nil
+            end
+        end
+    end
+})
 		end
 	})
 

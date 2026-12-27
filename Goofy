@@ -504,5 +504,29 @@ local function SetFullbrightNoFog(enabled)
 	if enabled then
 		if not SavedLighting then
 			SavedLighting = {
-				Brightness = Lighting.Brightness, GlobalShadows = Lighting.GlobalShadows,
-				Ambient
+				Brightness = Lighting.Brightness,
+				GlobalShadows = Lighting.GlobalShadows,
+				Ambient = Lighting.Ambient,
+				OutdoorAmbient = Lighting.OutdoorAmbient,
+				FogStart = Lighting.FogStart,
+				FogEnd = Lighting.FogEnd,
+				FogColor = Lighting.FogColor
+			}
+		end
+		ApplyFullbrightNoFog()
+		LightingConn = RunService.RenderStepped:Connect(function()
+			if FullbrightNoFogEnabled then ApplyFullbrightNoFog() end
+		end)
+	elseif SavedLighting then
+		for k, v in pairs(SavedLighting) do Lighting[k] = v end
+		for atm, density in pairs(SavedAtmospheres) do
+			if atm and atm.Parent then atm.Density = density end
+		end
+		SavedLighting = nil
+		table.clear(SavedAtmospheres)
+	end
+end
+	
+			
+				
+	

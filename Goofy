@@ -582,4 +582,4 @@ local function SetFullbrightNoFog(enabled)
 			if atm and atm.Parent then atm.Density = density end
 		end
 		SavedLighting = nil
-		table.clear(SavedAtmosp
+		table.clear(SavedAtmospheres)

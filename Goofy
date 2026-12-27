@@ -505,4 +505,282 @@ local function SetFullbrightNoFog(enabled)
 		if not SavedLighting then
 			SavedLighting = {
 				Brightness = Lighting.Brightness, GlobalShadows = Lighting.GlobalShadows,
-				Ambient
+								Ambient = Lighting.Ambient,
+				OutdoorAmbient = Lighting.OutdoorAmbient,
+				FogStart = Lighting.FogStart,
+				FogEnd = Lighting.FogEnd,
+				FogColor = Lighting.FogColor
+			}
+		end
+		ApplyFullbrightNoFog()
+		LightingConn = RunService.RenderStepped:Connect(function()
+			if FullbrightNoFogEnabled then ApplyFullbrightNoFog() end
+		end)
+	elseif SavedLighting then
+		for k, v in pairs(SavedLighting) do Lighting[k] = v end
+		for atm, density in pairs(SavedAtmospheres) do
+			if atm and atm.Parent then atm.Density = density end
+		end
+		SavedLighting = nil
+		table.clear(SavedAtmospheres)
+	end
+end
+
+local function SetXRay(enabled)
+	XRayEnabled = enabled
+	local char = LocalPlayer.Character
+	if enabled then
+		for _, obj in ipairs(Workspace:GetDescendants()) do
+			if obj:IsA("BasePart") and (not char or not obj:IsDescendantOf(char)) then
+				if SavedTransparency[obj] == nil then
+					SavedTransparency[obj] = obj.LocalTransparencyModifier
+				end
+				obj.LocalTransparencyModifier = 0.65
+			end
+		end
+	else
+		for obj, val in pairs(SavedTransparency) do
+			if obj and obj.Parent then obj.LocalTransparencyModifier = val end
+		end
+		table.clear(SavedTransparency)
+	end
+end
+
+local function ClearESPGroup(tag)
+	local group = ESPHighlights[tag]
+	if not group then return end
+	for _, hl in ipairs(group) do
+		if hl and hl.Parent then hl:Destroy() end
+	end
+	ESPHighlights[tag] = nil
+end
+
+local function ClearAllESP()
+	for tag in pairs(ESPHighlights) do ClearESPGroup(tag) end
+end
+
+local function ApplyESPByNames(tag, names, color)
+	ClearESPGroup(tag)
+	ESPHighlights[tag] = {}
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+		if obj:IsA("Model") or obj:IsA("BasePart") then
+			local lower = string.lower(obj.Name)
+			for _, target in ipairs(names) do
+				if string.find(lower, string.lower(target), 1, true) then
+					local hl = Instance.new("Highlight")
+					hl.Name = "ChurrascoESP_" .. tag
+					hl.FillColor = color
+					hl.OutlineColor = Color3.new(1, 1, 1)
+					hl.FillTransparency = 0.45
+					hl.Adornee = obj
+					hl.Parent = obj
+					table.insert(ESPHighlights[tag], hl)
+					break
+				end
+			end
+		end
+	end
+end
+
+local function SetPlayerESP(enabled)
+	ClearESPGroup("players")
+	if not enabled then return end
+	ESPHighlights.players = {}
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= LocalPlayer and plr.Character then
+			local hl = Instance.new("Highlight")
+			hl.Name = "ChurrascoESP_players"
+			hl.FillColor = Color3.fromRGB(56, 189, 248)
+			hl.OutlineColor = Color3.new(1, 1, 1)
+			hl.FillTransparency = 0.5
+			hl.Adornee = plr.Character
+			hl.Parent = plr.Character
+			table.insert(ESPHighlights.players, hl)
+		end
+	end
+end
+
+-- ========================================================
+-- 6. INTERFAZ RAYFIELD (ES / EN)
+-- ========================================================
+local TabHome = Window:CreateTab(T("tab_home"))
+local TabPlayer = Window:CreateTab(T("tab_player"))
+local TabVisuals = Window:CreateTab(T("tab_visuals"))
+local TabSettings = Window:CreateTab(T("tab_settings"))
+
+TabHome:CreateSection(T("sec_welcome"))
+TabHome:CreateParagraph({ Title = T("para_controls_title"), Content = T("para_controls_body") })
+TabHome:CreateButton({
+	Name = T("btn_notify"),
+	Callback = function()
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_loaded"), Duration = 4 })
+	end
+})
+TabHome:CreateButton({
+	Name = T("btn_stats"),
+	Callback = function()
+		Rayfield:Notify({
+			Title = T("notify_title"),
+			Content = string.format("FPS: %d | Ping: %d ms", CurrentFPS, GetPingMs()),
+			Duration = 4
+		})
+	end
+})
+TabHome:CreateButton({
+	Name = T("btn_copy_pos"),
+	Callback = function()
+		local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+		if root and setclipboard then
+			local p = root.Position
+			setclipboard(string.format("%.1f, %.1f, %.1f", p.X, p.Y, p.Z))
+			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_pos_copied"), Duration = 3 })
+		else
+			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_clipboard_err"), Duration = 3 })
+		end
+	end
+})
+
+TabPlayer:CreateSection(T("sec_speed_jump"))
+TabPlayer:CreateSlider({
+	Name = T("slider_speed"),
+	Range = { 16, 120 },
+	Increment = 1,
+	CurrentValue = 16,
+	Flag = "WalkSpeed",
+	Callback = function(v) CurrentWalkSpeed = v ApplyWalkSpeed(v) end
+})
+TabPlayer:CreateToggle({
+	Name = T("toggle_inf_jump"),
+	CurrentValue = false,
+	Flag = "InfiniteJump",
+	Callback = SetInfiniteJump
+})
+
+TabPlayer:CreateSection(T("sec_fly_noclip"))
+TabPlayer:CreateToggle({ Name = T("toggle_fly"), CurrentValue = false, Flag = "Fly", Callback = SetFly })
+TabPlayer:CreateSlider({
+	Name = T("slider_fly_speed"),
+	Range = { 15, 200 },
+	Increment = 5,
+	CurrentValue = 50,
+	Flag = "FlySpeed",
+	Callback = function(v) FlySpeed = v end
+})
+TabPlayer:CreateToggle({ Name = T("toggle_noclip"), CurrentValue = false, Flag = "Noclip", Callback = SetNoclip })
+TabPlayer:CreateToggle({ Name = T("toggle_antiafk"), CurrentValue = false, Flag = "AntiAFK", Callback = SetAntiAFK })
+
+TabPlayer:CreateSection(T("sec_teleport"))
+TabPlayer:CreateToggle({
+	Name = T("toggle_mobile_pos_btn"),
+	CurrentValue = false,
+	Flag = "MobilePosBtn",
+	Callback = SetMobilePosGuiEnabled
+})
+TabPlayer:CreateButton({
+	Name = T("btn_save_pos"),
+	Callback = function()
+		if SaveCurrentLocation() then
+			Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_pos_saved"), Duration = 2.5 })
+		end
+	end
+})
+TabPlayer:CreateButton({
+	Name = T("btn_return_pos"),
+	Callback = function()
+		local k = ReturnToSavedLocation() and "notify_returned" or "notify_no_pos"
+		Rayfield:Notify({ Title = T("notify_title"), Content = T(k), Duration = 2.5 })
+	end
+})
+TabPlayer:CreateButton({ Name = T("btn_blink"), Callback = function() BlinkForward(12) end })
+TabPlayer:CreateButton({
+	Name = T("btn_reset_char"),
+	Callback = function()
+		local h = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+		if h then h.Health = 0 end
+	end
+})
+
+TabVisuals:CreateSection(T("sec_vision"))
+TabVisuals:CreateToggle({ Name = T("toggle_fullbright_nofog"), CurrentValue = false, Flag = "FullbrightNoFog", Callback = SetFullbrightNoFog })
+TabVisuals:CreateToggle({ Name = T("toggle_xray"), CurrentValue = false, Flag = "XRay", Callback = SetXRay })
+TabVisuals:CreateToggle({ Name = T("toggle_player_esp"), CurrentValue = false, Flag = "PlayerESP", Callback = SetPlayerESP })
+
+TabVisuals:CreateSection(T("sec_esp"))
+TabVisuals:CreateToggle({
+	Name = T("toggle_duck_ch2"),
+	CurrentValue = false,
+	Flag = "DuckESP",
+	Callback = function(v)
+		if v then ApplyESPByNames("duck", { "Donald", "Duck" }, Color3.fromRGB(250, 204, 21)) else ClearESPGroup("duck") end
+	end
+})
+TabVisuals:CreateToggle({
+	Name = T("toggle_gofan"),
+	CurrentValue = false,
+	Flag = "GofanESP",
+	Callback = function(v)
+		if v then ApplyESPByNames("gofan", { "Goof", "Gofan" }, Color3.fromRGB(168, 85, 247)) else ClearESPGroup("gofan") end
+	end
+})
+TabVisuals:CreateToggle({
+	Name = T("toggle_desk"),
+	CurrentValue = false,
+	Flag = "DeskESP",
+	Callback = function(v)
+		if v then ApplyESPByNames("desk", { "Desk", "Room103", "Nightstand" }, Color3.fromRGB(34, 197, 94)) else ClearESPGroup("desk") end
+	end
+})
+TabVisuals:CreateToggle({
+	Name = T("toggle_nightstand"),
+	CurrentValue = false,
+	Flag = "NightstandESP",
+	Callback = function(v)
+		if v then ApplyESPByNames("nightstand", { "Nightstand" }, Color3.fromRGB(59, 130, 246)) else ClearESPGroup("nightstand") end
+	end
+})
+TabVisuals:CreateToggle({
+	Name = T("toggle_drawer"),
+	CurrentValue = false,
+	Flag = "DrawerESP",
+	Callback = function(v)
+		if v then ApplyESPByNames("drawer", { "Drawer" }, Color3.fromRGB(249, 115, 22)) else ClearESPGroup("drawer") end
+	end
+})
+TabVisuals:CreateButton({
+	Name = T("btn_clear_esp"),
+	Callback = function()
+		ClearAllESP()
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_esp_cleared"), Duration = 2.5 })
+	end
+})
+
+TabVisuals:CreateSection(T("sec_ch2_coming_soon"))
+TabVisuals:CreateButton({
+	Name = T("btn_ch2_coming_soon"),
+	Callback = function()
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_ch2_coming_soon"), Duration = 3 })
+	end
+})
+
+TabSettings:CreateSection(T("sec_config"))
+TabSettings:CreateDropdown({
+	Name = T("dropdown_lang"),
+	Options = { "Español (ES)", "English (EN)" },
+	CurrentOption = { "Español (ES)" },
+	Flag = "Language",
+	Callback = function(option)
+		local sel = type(option) == "table" and option[1] or option
+		CurrentLanguage = (sel == "English (EN)") and "en" or "es"
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_lang_changed"), Duration = 2.5 })
+	end
+})
+TabSettings:CreateButton({
+	Name = T("btn_save"),
+	Callback = function()
+		pcall(function() Rayfield:SaveConfiguration() end)
+		Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_saved"), Duration = 3 })
+	end
+})
+
+Rayfield:Notify({ Title = T("notify_title"), Content = T("notify_loaded"), Duration = 4 })
+

@@ -688,7 +688,43 @@ Tab:CreateToggle({
             esp.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
             esp.Adornee = target
             esp.Parent = game.CoreGui
+        elseTab:CreateToggle({
+    Name = "Float",
+    CurrentValue = false,
+    Flag = "FloatToggle",
+    Callback = function(Value)
+        local Players = game:GetService("Players")
+        local Player = Players.LocalPlayer
+
+        if Value then
+            local Character = Player.Character or Player.CharacterAdded:Wait()
+            local Root = Character:WaitForChild("HumanoidRootPart")
+
+            local Attachment = Instance.new("Attachment")
+            Attachment.Name = "ChurrascoFloat"
+            Attachment.Parent = Root
+
+            local Velocity = Instance.new("LinearVelocity")
+            Velocity.Name = "ChurrascoFloatVelocity"
+            Velocity.Attachment0 = Attachment
+            Velocity.VectorVelocity = Vector3.new(0, 0, 0)
+            Velocity.MaxForce = math.huge
+            Velocity.Parent = Root
         else
+            local Character = Player.Character
+            if Character then
+                local Root = Character:FindFirstChild("HumanoidRootPart")
+                if Root then
+                    local Velocity = Root:FindFirstChild("ChurrascoFloatVelocity")
+                    local Attachment = Root:FindFirstChild("ChurrascoFloat")
+
+                    if Velocity then Velocity:Destroy() end
+                    if Attachment then Attachment:Destroy() end
+                end
+            end
+        end
+    end
+})
             if esp then
                 esp:Destroy()
                 esp = nil
